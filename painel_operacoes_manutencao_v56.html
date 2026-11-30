@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JBS | Disponibilidade de Equipamentos</title>
+<style>
+:root{--navy:#092d82;--navy2:#123b9b;--blue:#1458d4;--green:#078b49;--yellow:#f0b800;--red:#d7192d;--ink:#202635;--muted:#667085;--line:#dfe3ea;--bg:#f3f5f9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:14px}
+.topline{height:7px;background:var(--navy)}.page{max-width:1600px;margin:0 auto;padding:12px 18px 18px}.heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}.heading h1{font-size:23px;margin:0;color:#172b59}.heading p{margin:3px 0 0;color:var(--muted);font-size:12px}.main-menu{display:flex;gap:8px;margin:0 0 12px;padding:5px;background:#e8edf6;border:1px solid #d8e0ee;border-radius:9px;width:max-content;max-width:100%}.menu-btn{border:0;border-radius:7px;padding:10px 26px;background:transparent;color:#17366f;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}.menu-btn.active{background:var(--navy);color:#fff;box-shadow:0 2px 6px #092d8233}.screen-grid{display:block}.screen{display:none;background:#fff;border:1px solid #d8dde7;border-radius:9px;overflow:hidden;box-shadow:0 3px 12px #15264b0b;min-width:0;min-height:calc(100vh - 145px)}.screen.active{display:block}.screen-label{display:none}.appbar{height:76px;background:linear-gradient(110deg,#092d82,#0a2a7b);color:#fff;display:flex;align-items:center;padding:0 20px;gap:17px}.brand{font-size:36px;line-height:1;font-weight:900;letter-spacing:-1.5px;padding-right:19px;border-right:2px solid #ffffff66}.app-title{font-size:19px;font-weight:700;flex:1;white-space:nowrap}.user{display:flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap}.avatar{width:24px;height:24px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:13px}.tabs{height:34px;background:#092d82;color:#dbe5ff;display:flex;align-items:stretch;padding-left:150px;gap:20px}.tabs span{padding:8px 12px 6px;cursor:pointer;border-bottom:3px solid transparent}.tabs span.active{font-weight:700;color:#fff;border-color:#fff}.content{padding:14px 15px 15px;min-height:0}.legend{display:flex;gap:27px;align-items:center;margin:4px 0 17px 18px;font-size:12px}.legend-item{display:flex;align-items:center;gap:8px}.dot{width:15px;height:15px;border-radius:50%;display:inline-block;flex:0 0 auto}.green{background:var(--green)}.yellow{background:var(--yellow)}.red{background:var(--red)}.summary-row{display:flex;gap:12px;align-items:center;margin-bottom:17px}.summary{border:1px solid #d7dce5;border-radius:8px;display:flex;align-items:center;flex:1;min-width:0;height:83px;padding:10px 12px}.metric{flex:1;display:flex;align-items:center;gap:10px;min-width:0}.metric+.metric{border-left:1px solid #d7dce5;padding-left:13px}.metric-icon{width:34px;height:34px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700}.metric small{display:block;font-size:12px;color:#303746;white-space:nowrap}.metric strong{display:block;font-size:28px;line-height:1.05}.metric.available{color:var(--green)}.metric.pending{color:var(--yellow)}.metric.repair{color:var(--red)}.primary{background:var(--blue);border:1px solid var(--blue);color:#fff;padding:12px 17px;border-radius:6px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px #1458d422}.primary:hover{background:#0e48b5}.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fleet-col{border:1px solid #e0e3e9;border-radius:8px;overflow:hidden;min-width:0}.fleet-vehicles{max-height:520px;overflow-y:auto}.fleet-head{height:46px;background:#092d82;color:#fff;text-align:center;padding:12px 4px;font-weight:800;font-size:16px}.vehicle{min-height:48px;border-top:1px solid #e4e6eb;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}.vehicle-name{font-size:13px}.vehicle small{display:block;color:#d09b00;font-size:10px;margin-top:3px}.vehicle small.alert{color:var(--red)}.vehicle .dot{width:19px;height:19px}
+/* histórico */
+.history-content{padding:18px;min-height:0}.history-intro{color:#667085;margin:0 0 14px}.history-filters{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr)) auto;gap:10px;align-items:end;margin-bottom:16px}.history-filters label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#344054}.history-filters input,.history-filters select{width:100%;height:38px;border:1px solid #cfd6e2;border-radius:6px;padding:7px 9px;background:#fff;color:#202635}.history-table-wrap{overflow:auto;border:1px solid #dfe3e9;border-radius:8px}.history-table{width:100%;border-collapse:collapse;min-width:850px;background:#fff}.history-table th{background:#092d82;color:#fff;text-align:left;padding:11px 10px;font-size:12px;white-space:nowrap}.history-table td{padding:10px;border-top:1px solid #e6e9ef;vertical-align:top;font-size:12px}.history-table tbody tr:nth-child(even){background:#f8faff}.history-empty{text-align:center;color:#667085;padding:24px!important}.history-total{text-align:right;color:#667085;font-size:12px;margin-top:10px}.history-event{font-weight:800;color:#17366f}.history-detail{max-width:360px;white-space:normal;line-height:1.45}
+@media(max-width:1000px){.history-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.history-content{padding:12px}.history-filters{grid-template-columns:1fr 1fr}.history-filters button{grid-column:1/-1}}
+/* maintenance */
+.maintenance-content{padding:13px 12px 12px;min-height:0}.maint-top{display:flex;justify-content:flex-end;margin:0 4px 16px}.maint-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}.status-column{border:1px solid #dfe3e9;border-radius:8px;overflow:hidden;background:#fff;min-width:0}.column-head{height:44px;padding:11px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:#f7f8fb}.column-head.pending-head{background:#fffaf0}.column-head.approved-head{background:#f1f6ff}.column-head.rejected-head{background:#fff5f5}.count{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}.count.yellow{color:#fff}.count.blue{background:#2865d7}.count.red{background:#d84a50}.request-card{border-top:1px solid #e5e7eb;padding:13px 13px 12px;min-height:210px}.request-card h3{margin:0 0 7px;font-size:16px}.request-card p{margin:4px 0;font-size:12px;line-height:1.35}.request-status{display:inline-block;padding:7px 10px;border-radius:5px;background:#fff0c8;color:#a97500;font-weight:700;font-size:11px;margin:10px 0 8px}.request-status.blue-status{background:#e8f0ff;color:#16418e}.actions{display:flex;gap:9px;margin-top:4px}.outline{border:1px solid #2865d7;color:#174dba;background:#fff;padding:7px 11px;border-radius:5px;font-size:12px;cursor:pointer;flex:1}.outline.danger{border-color:#df535b;color:#c82a35}.info{font-size:11px!important;display:flex;align-items:center;gap:7px;margin-top:10px!important}.info b{font-size:16px;color:#64748b}.delay{background:#d7192d;color:#fff;text-align:center;border-radius:6px;padding:8px 4px;font-weight:800;font-size:12px;margin:10px 0}.progress{height:6px;border-radius:10px;background:#eceff4;overflow:hidden;margin:7px 0}.progress span{display:block;width:78%;height:100%;background:#d7192d;border-radius:10px}.time-range{display:flex;justify-content:space-between;color:#6b7280;font-size:10px}.release{width:100%;margin-top:8px;padding:9px 6px}.rejected-list{padding:7px}.rejected-item{border:1px solid #f0d3d5;border-radius:7px;padding:9px 9px 10px;margin-bottom:8px;background:#fffdfd}.reject-line{display:flex;align-items:center;gap:7px}.xmark{width:17px;height:17px;border-radius:50%;background:#e34a51;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}.reject-line strong{font-size:12px;flex:1}.reject-line time{font-size:10px;color:#6b7280}.rejected-item p{font-size:10px;margin:7px 0 0 24px;white-space:nowrap}.more{font-size:10px;text-align:center;color:#667085;padding:7px;border-top:1px solid #e5e7eb}.history{margin-top:15px;background:#eef5ff;border:1px solid #d7e5fb;color:#173d83;border-radius:6px;padding:12px;font-size:12px;display:flex;align-items:center;gap:8px}.history b{font-size:17px}
+button:focus-visible,.tabs span:focus-visible{outline:3px solid #8cb7ff;outline-offset:2px}
+@media(max-width:1050px){.content,.maintenance-content{min-height:0}.maint-columns{grid-template-columns:repeat(3,minmax(0,1fr))}.screen{min-height:calc(100vh - 140px)}}
+@media(max-width:680px){.page{padding:10px 8px}.heading{align-items:flex-start}.heading h1{font-size:20px}.main-menu{width:100%}.menu-btn{flex:1;padding:10px 8px}.appbar{padding:0 12px;gap:10px;height:67px}.brand{font-size:28px;padding-right:10px}.app-title{font-size:14px;white-space:normal}.user{font-size:0}.tabs{padding-left:10px}.content{padding:13px 9px}.legend{gap:12px;margin-left:4px;flex-wrap:wrap}.summary-row{align-items:stretch;flex-direction:column}.summary{min-height:75px}.summary-row>.primary{width:100%}.fleet{grid-template-columns:repeat(2,minmax(0,1fr))}.maint-columns{grid-template-columns:1fr}.request-card{min-height:0}.rejected-item p{white-space:normal}}
+
+/* parâmetros */
+.params-content{padding:18px;min-height:0}
+.params-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.params-intro h2{margin:0 0 5px;color:#17366f;font-size:20px}
+.params-intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.params-note{background:#eef5ff;border:1px solid #d7e5fb;color:#173d83;border-radius:7px;padding:10px 12px;font-size:11px;max-width:330px}
+.param-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.param-tab{border:0;background:transparent;padding:11px 16px;color:#52617a;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+.param-tab.active{color:var(--navy);border-color:var(--blue)}
+.param-panel{display:none}.param-panel.active{display:block}
+.param-layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(340px,1.6fr);gap:16px;align-items:start}
+.param-form-card,.param-list-card{border:1px solid #dfe3ea;border-radius:9px;background:#fff;overflow:hidden}
+.param-card-head{padding:13px 15px;background:#f7f9fc;border-bottom:1px solid #e4e8ef;font-weight:800;color:#17366f}
+.param-form{padding:15px;display:grid;gap:11px}
+.form-field{display:grid;gap:5px}.form-field label{font-size:12px;font-weight:700;color:#344054}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid #cfd6e2;border-radius:6px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:2px solid #b8d0ff;border-color:#2865d7}
+.form-actions{display:flex;gap:8px;margin-top:3px}.secondary{background:#fff;border:1px solid #cfd6e2;color:#344054;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+.param-list-card{min-width:0}.param-list-tools{padding:11px 13px;border-bottom:1px solid #e7eaf0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.param-search{max-width:260px;width:100%;border:1px solid #d5dbe5;border-radius:6px;padding:9px 10px;font:inherit;font-size:12px}
+.param-count{font-size:11px;color:#667085;white-space:nowrap}
+.param-table-wrap{overflow-x:auto}table.param-table{width:100%;border-collapse:collapse;font-size:12px} .param-table th{text-align:left;background:#fbfcfe;color:#667085;font-size:11px;padding:11px 12px;border-bottom:1px solid #e7eaf0;white-space:nowrap}.param-table td{padding:11px 12px;border-bottom:1px solid #edf0f4;vertical-align:middle}.param-table tr:last-child td{border-bottom:0}
+.param-empty{text-align:center;color:#98a2b3;padding:28px 12px!important}
+.table-actions{display:flex;gap:6px}.table-action{border:1px solid #d5dbe5;background:#fff;color:#344054;border-radius:5px;padding:5px 8px;font-size:11px;cursor:pointer}.table-action.delete{color:#c62836;border-color:#f0c9cd}
+.type-chip{display:inline-block;background:#edf3ff;color:#214b99;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}
+@media(max-width:760px){.params-content{padding:12px 9px}.params-intro{display:block}.params-note{max-width:none;margin-top:10px}.param-layout{grid-template-columns:1fr}.param-list-tools{align-items:flex-start;flex-direction:column}.param-search{max-width:none}}
+
+
+.fleet-head{height:auto;min-height:46px;padding:9px 7px 8px}
+.fleet-filterbar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap}
+.fleet-filter{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:#fff;padding:2px 3px;border-radius:12px;cursor:pointer;font:inherit;font-size:10px;opacity:.88}
+.fleet-filter:hover,.fleet-filter.active{background:#ffffff2b;opacity:1}
+.fleet-filter .dot{width:9px;height:9px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px #ffffff70}
+.fleet-filter .dot.green{background:#29b765}.fleet-filter .dot.yellow{background:#f5c542}.fleet-filter .dot.red{background:#ed5964}
+.fleet-filter-count{font-variant-numeric:tabular-nums;font-weight:800;min-width:8px}
+.fleet-vehicles{max-height:520px;overflow-y:auto}
+
+
+.fleet-col{display:flex;flex-direction:column}
+.fleet-head{height:42px;min-height:42px;padding:0;display:flex;align-items:stretch;justify-content:center}
+.fleet-reset{width:100%;border:0;background:transparent;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.fleet-reset:hover{background:#ffffff18}
+.fleet-body{display:grid;grid-template-columns:minmax(0,1fr) 34px;min-height:0}
+.fleet-vehicles{max-height:520px;overflow-y:auto;grid-column:1}
+.fleet-filterbar{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:9px;padding:10px 2px;background:#f5f7fb;border-left:1px solid #e2e6ed}
+.fleet-filter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#35435a;padding:4px 2px;border-radius:7px;cursor:pointer;font:inherit;font-size:10px;opacity:.85;width:100%}
+.fleet-filter:hover,.fleet-filter.active{background:#e4ebf8;opacity:1}
+.fleet-filter .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.fleet-filter .dot.green{background:#29b765}.fleet-filter .dot.yellow{background:#f5c542}.fleet-filter .dot.red{background:#ed5964}
+.fleet-filter-count{font-variant-numeric:tabular-nums;font-weight:800}
+
+
+.fleet-col{display:block;min-width:0}
+.fleet-head{height:auto;min-height:0;padding:7px 5px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.fleet-reset{display:block;width:100%;padding:0 4px;background:transparent;color:#fff;border:0;font:inherit;font-size:15px;line-height:18px;font-weight:800;text-align:center;cursor:pointer}
+.fleet-reset:hover{background:#ffffff18;border-radius:4px}
+.fleet-body{display:block;min-height:0}
+.fleet-vehicles{max-height:520px;overflow-y:auto}
+.fleet-filterbar{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;padding:3px 2px 0;background:transparent;border:0}
+.fleet-filter{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;width:auto;padding:2px 4px;border:0;border-radius:5px;background:transparent;color:#fff;font:inherit;font-size:9px;line-height:10px;cursor:pointer;opacity:.9}
+.fleet-filter:hover,.fleet-filter.active{background:#ffffff25;opacity:1}
+.fleet-filter .dot{display:block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.fleet-filter .dot.green{background:#29b765}.fleet-filter .dot.yellow{background:#f5c542}.fleet-filter .dot.red{background:#ed5964}
+.fleet-filter-count{font-size:9px;line-height:10px;font-variant-numeric:tabular-nums;font-weight:800;min-width:0}
+
+
+/* Cabeçalho compacto com filtros integrados e quatro colunas lado a lado */
+.fleet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;align-items:start}
+.fleet-col{display:flex;flex-direction:column;min-width:0;border:1px solid #e0e3e9;border-radius:8px;overflow:hidden}
+.fleet-head{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;align-items:center;gap:3px;min-height:58px;height:auto;padding:5px 4px;background:#092d82;color:#fff}
+.fleet-title{font-size:15px;line-height:18px;text-align:center;font-weight:800;white-space:nowrap}
+.fleet-filterbar{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;margin:0;background:transparent;border:0}
+.fleet-filter{display:flex;align-items:center;justify-content:flex-start;gap:2px;width:100%;padding:1px;border:0;border-radius:4px;background:transparent;color:#fff;font-size:9px;line-height:10px;cursor:pointer;opacity:.9}
+.fleet-filter:hover,.fleet-filter.active{background:#ffffff30;opacity:1}
+.fleet-filter .dot{width:7px;height:7px;min-width:7px;border-radius:50%;display:inline-block}
+.fleet-filter .dot.green{background:#29b765}.fleet-filter .dot.yellow{background:#f5c542}.fleet-filter .dot.red{background:#ed5964}
+.fleet-filter-count{font-size:9px;line-height:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.fleet-clear{grid-column:3;grid-row:1;justify-self:end;align-self:center;border:1px solid #ffffff80;background:#ffffff1c;color:#fff;border-radius:4px;padding:4px 5px;font-size:9px;line-height:11px;cursor:pointer}
+.fleet-clear:hover{background:#ffffff35}
+.fleet-clear[hidden]{display:none!important}
+.fleet-vehicles{grid-column:1;max-height:520px;overflow-y:auto;min-width:0}
+.fleet-vehicles .vehicle{padding:8px 7px;min-width:0}
+.fleet-vehicles .vehicle-name{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:560px){.fleet{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fleet-head{min-height:55px}}
+
+
+/* Modal de nova solicitação */
+.request-modal-backdrop{position:fixed;inset:0;z-index:1000;background:#10182899;display:flex;align-items:center;justify-content:center;padding:18px}
+.request-modal-backdrop[hidden]{display:none!important}
+.request-modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 18px 60px #0004}
+.request-modal-head{display:flex;justify-content:space-between;align-items:flex-start;padding:19px 22px 15px;border-bottom:1px solid #e6eaf0}
+.request-modal-head h2{margin:0;color:#17366f;font-size:20px}.request-modal-head p{margin:5px 0 0;color:#667085;font-size:12px}
+.modal-close{border:0;background:transparent;color:#667085;font-size:27px;line-height:25px;cursor:pointer}
+.request-form{padding:18px 22px 20px;display:grid;gap:15px}
+.request-field{display:grid;gap:6px}.request-field label{font-size:12px;font-weight:800;color:#344054}
+.request-field select,.request-field textarea{width:100%;border:1px solid #cfd6e2;border-radius:7px;padding:10px 11px;font:inherit;font-size:13px;color:#25334b;background:#fff}
+.request-field textarea{resize:vertical;min-height:90px}
+.request-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.request-pick-box{border:1px solid #dce2eb;border-radius:8px;overflow:hidden;min-width:0}
+.request-box-title{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f5f7fb;border-bottom:1px solid #e3e8ef;color:#17366f;font-size:12px;font-weight:800}
+.request-box-title span{background:#e4ebf8;border-radius:20px;padding:2px 8px;font-size:11px}
+.request-vehicle-list{padding:8px;min-height:110px;max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.request-vehicle-option{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid #e6eaf0;border-radius:6px;font-size:12px;cursor:pointer}
+.request-vehicle-option:hover{background:#f5f8ff;border-color:#b8c9e8}
+.request-vehicle-option input{accent-color:#1757bd}
+.request-selected-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid #dce7dc;background:#f5fbf6;border-radius:6px;font-size:12px}
+.remove-selected{border:0;background:transparent;color:#c73540;font-size:17px;cursor:pointer;padding:0 4px}
+.request-placeholder{color:#98a2b3;font-size:12px;text-align:center;margin:auto;padding:16px 6px}
+.request-modal-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
+@media(max-width:600px){.request-modal-backdrop{padding:7px}.request-modal-head,.request-form{padding-left:14px;padding-right:14px}.request-pick-grid{grid-template-columns:1fr}.request-vehicle-list{max-height:135px}}
+
+
+.request-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.request-date-grid input{width:100%;min-height:42px;border:1px solid #d7dce5;border-radius:8px;padding:9px 11px;font:inherit;color:#273247;background:#fff}
+.request-list{display:flex;flex-direction:column;gap:12px}
+.request-card .request-meta{color:#5e6878;font-size:12px;line-height:1.5;margin:6px 0}
+.request-card .request-note{background:#f5f7fa;border-radius:7px;padding:8px;margin-top:8px;font-size:12px;color:#4b5563;white-space:pre-wrap}
+.request-empty{padding:18px 12px;text-align:center;color:#8a93a2;font-size:13px;background:#fff;border:1px dashed #d9dee7;border-radius:9px}
+.rejected-item{margin-bottom:10px}
+.rejected-item .rejected-details{font-size:12px;color:#687386;line-height:1.5;margin:6px 0 0 25px}
+@media(max-width:760px){.request-date-grid{grid-template-columns:1fr}}
+
+.cancel-request-dialog .danger-primary{background:#b42318;border-color:#b42318;color:#fff}
+.cancel-request-dialog .danger-primary:hover{background:#912018}
+
+.metric.scheduled .metric-icon{background:#e7efff;color:#315fbd}
+.dot.blue{background:#3975d7}
+.analysis-dialog{width:min(1280px,calc(100vw - 40px));max-height:92vh;overflow:auto;padding:26px 30px 22px}
+.analysis-filter{padding:18px 2px 16px;border-bottom:1px solid #e6e9ef}
+.analysis-filter>strong{display:block;margin-bottom:9px}
+.analysis-filter small{display:block;color:#7a8494;margin-top:8px}
+.analysis-type-filters{display:flex;flex-wrap:wrap;gap:8px}
+.analysis-type-option{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #dce1e9;border-radius:8px;background:#fafbfc;font-size:13px}
+.analysis-request-list{display:flex;flex-direction:column;gap:16px;padding:20px 2px;max-height:58vh;overflow:auto}
+.analysis-card{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;padding:20px 22px;border:1px solid #e0e5ed;border-radius:12px;background:#fff}
+.analysis-card.is-rejected{border-color:#e8a29d;background:#fffafa}
+.analysis-card-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.analysis-card-title h3{margin:0;font-size:16px}
+.analysis-card-title time{font-size:11px;color:#7b8492;white-space:nowrap}
+.analysis-details{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin-top:12px;font-size:12px;color:#4b5563}
+.analysis-original-observation{font-size:12px;color:#566173;background:#f5f7fa;border-radius:7px;padding:9px;margin-top:10px;white-space:pre-wrap}
+.analysis-decision{border-left:1px solid #edf0f4;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.decision-switch{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:12px;font-weight:700}
+.decision-approve{color:#18864b}.decision-reject{color:#bd302b}
+.decision-range{width:100%;accent-color:#229653;cursor:ew-resize}
+.analysis-card.is-rejected .decision-range{accent-color:#c83d36}
+.decision-state{font-size:13px;font-weight:700;padding:7px 9px;border-radius:7px}
+.approved-choice{color:#187a45;background:#e9f7ef}
+.rejected-choice{color:#b42318;background:#fff0ef}
+.review-fields{display:flex;flex-direction:column;gap:8px}
+.review-fields[hidden]{display:none}
+.review-fields label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600}
+.review-fields select,.review-fields textarea{width:100%;border:1px solid #d6dce6;border-radius:7px;padding:8px;font:inherit;font-size:12px;background:#fff}
+.analysis-dialog .request-modal-actions{position:sticky;bottom:0;background:#fff;padding:16px 2px 2px;border-top:1px solid #e8ebf0}
+@media(max-width:760px){.analysis-card{grid-template-columns:1fr}.analysis-decision{border-left:0;border-top:1px solid #edf0f4;padding:12px 0 0}.analysis-details{grid-template-columns:1fr}.analysis-card-title{flex-direction:column}}
+
+/* Seletor de decisão com três posições: aprovar, pendente e reprovar */
+.decision-range{width:100%;accent-color:#7b8492;cursor:pointer;touch-action:pan-y}
+.decision-range:hover{cursor:pointer}
+.analysis-card.is-approved .decision-range{accent-color:#229653}
+.analysis-card.is-rejected .decision-range{accent-color:#c83d36}
+.pending-choice{color:#596579;background:#f0f2f5}
+.decision-switch{cursor:default}
+.decision-switch .decision-approve,.decision-switch .decision-reject{white-space:nowrap}
+
+.decision-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.decision-button{border:1px solid #d6dce6;background:#fff;color:#667085;border-radius:8px;padding:10px 8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.decision-button:hover{background:#f7f8fa;border-color:#aeb7c5}
+.decision-button.approve-button.selected{background:#e8f6ed;border-color:#229653;color:#187a45;box-shadow:0 0 0 1px #229653 inset}
+.decision-button.reject-button.selected{background:#fff0ef;border-color:#c83d36;color:#b42318;box-shadow:0 0 0 1px #c83d36 inset}
+.decision-button:focus-visible{outline:3px solid #8ab4f8;outline-offset:2px}
+.analysis-card.is-approved .decision-state{background:#e9f7ef;color:#187a45}
+.analysis-card.is-rejected .decision-state{background:#fff0ef;color:#b42318}
+
+.column-head.maintenance-head{background:#fff1e8}
+.count.maintenance-count{background:#d66a2c}
+@media(max-width:1100px){.maint-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.maint-columns{grid-template-columns:1fr}}
+
+.request-status.maintenance-status{background:#fff0e5;color:#a64b17}
+
+.maintenance-timer{margin:12px 0 10px;padding:10px;background:#f5f7fa;border:1px solid #e5e9f0;border-radius:8px}
+.timer-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#354052}
+.timer-label span{font-size:10px;color:#778195;text-align:right}
+.timer-track{height:10px;border-radius:20px;background:#dfe5ed;overflow:hidden}
+.timer-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#35b56a,#83cc65);transition:width .5s linear}
+.overdue-timer{background:#fff3f2;border-color:#efb6b1;animation:overduePulse 1.2s ease-in-out infinite}
+.overdue-timer .timer-label strong{color:#b42318}
+.overdue-timer .timer-label span{color:#b42318}
+.overdue-fill{background:#d92d20}
+.release-actions{margin-top:10px}
+.release-equipment-button{width:100%;background:#18864b;border-color:#18864b;color:#fff}
+.release-equipment-button:hover{background:#116b3a}
+@keyframes overduePulse{0%,100%{box-shadow:0 0 0 0 rgba(217,45,32,.10)}50%{box-shadow:0 0 0 4px rgba(217,45,32,.18)}}
+
+/* modo noturno */
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #cbd3e1;border-radius:8px;background:#fff;color:#24324a;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{background:#f1f4f9}
+.theme-icon{font-size:17px;line-height:1}
+body.dark-mode{--ink:#e7ecf5;--muted:#aab5c7;--line:#3a465b;--bg:#111827;--white:#1c2637;background:#111827;color:#e7ecf5}
+body.dark-mode .heading h1{color:#e8eefb}
+body.dark-mode .heading p{color:#aab5c7}
+body.dark-mode .theme-toggle{background:#263449;border-color:#52627a;color:#f4f7fc}
+body.dark-mode .theme-toggle:hover{background:#31425b}
+body.dark-mode .main-menu{background:#1b2638;border-color:#344258}
+body.dark-mode .menu-btn{color:#cbd7eb}
+body.dark-mode .menu-btn.active{background:#2455ad;color:#fff}
+body.dark-mode .screen{background:#1b2638;border-color:#344258;box-shadow:0 3px 14px #0005}
+body.dark-mode .content,body.dark-mode .maintenance-content,body.dark-mode .params-content{color:#e7ecf5}
+body.dark-mode .summary,body.dark-mode .fleet-col,body.dark-mode .status-column,body.dark-mode .analysis-card,body.dark-mode .request-card{background:#202d40;border-color:#3a4960;color:#e7ecf5}
+body.dark-mode .metric small,body.dark-mode .vehicle-name,body.dark-mode .request-card p,body.dark-mode .request-meta{color:#c4cede}
+body.dark-mode .metric+.metric,body.dark-mode .vehicle,body.dark-mode .request-card{border-color:#3a4960}
+body.dark-mode .column-head{background:#29374c;color:#e8eef8}
+body.dark-mode .column-head.pending-head{background:#403923}
+body.dark-mode .column-head.approved-head{background:#233957}
+body.dark-mode .column-head.rejected-head{background:#432d35}
+body.dark-mode .fleet-head{background:#173b83}
+body.dark-mode .legend,body.dark-mode .legend-item{color:#d5deec}
+body.dark-mode .analysis-filter,body.dark-mode .analysis-dialog .request-modal-actions{border-color:#3a4960;background:#202d40}
+body.dark-mode .analysis-type-option,body.dark-mode .request-note,body.dark-mode .analysis-original-observation,body.dark-mode .params-note,body.dark-mode .history{background:#27374d;border-color:#405573;color:#d7e3f5}
+body.dark-mode .analysis-details,body.dark-mode .analysis-card-title time,body.dark-mode .analysis-filter small{color:#bdc9dc}
+body.dark-mode .analysis-decision{border-color:#40506a}
+body.dark-mode .outline,body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#172235;color:#e7ecf5;border-color:#4a5b74}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#9ba9bd}
+body.dark-mode .request-modal,body.dark-mode .cancel-request-dialog,body.dark-mode .analysis-dialog{background:#202d40;color:#e7ecf5;border-color:#40506a}
+body.dark-mode .request-modal-head{border-color:#40506a}
+body.dark-mode .request-empty{background:#202d40;border-color:#4a5b74;color:#aebbd0}
+body.dark-mode .rejected-item{background:#342a34;border-color:#69434a}
+body.dark-mode .more{border-color:#40506a;color:#bdc9dc}
+body.dark-mode .param-tabs{border-color:#40506a}
+body.dark-mode .params-intro h2{color:#dce8fb}
+body.dark-mode .param-tab{color:#cbd7eb}
+body.dark-mode .timer-track,body.dark-mode .progress{background:#3a4960}
+body.dark-mode .request-status{background:#594820;color:#ffe09a}
+body.dark-mode .request-status.blue-status{background:#263f68;color:#c7dcff}
+body.dark-mode .maintenance-timer{background:#27374d;border-color:#405573;color:#e7ecf5}
+body.dark-mode .maintenance-timer .timer-label{color:#dce5f3}
+body.dark-mode .maintenance-timer .timer-label span{color:#bdc9dc}
+body.dark-mode .overdue-timer{background:#432c33;border-color:#87434b}
+body.dark-mode .overdue-timer .timer-label strong,body.dark-mode .overdue-timer .timer-label span{color:#ffb8b8}
+body.dark-mode .decision-state.approved-choice{background:#1d4938;color:#a8efc7}
+body.dark-mode .decision-state.rejected-choice{background:#512e35;color:#ffc2c2}
+body.dark-mode .param-table,body.dark-mode table{color:#e7ecf5}
+body.dark-mode .param-table th,body.dark-mode .param-table td,body.dark-mode table th,body.dark-mode table td{border-color:#40506a}
+body.dark-mode .param-table th,body.dark-mode table th{background:#29374c}
+@media(max-width:680px){.heading{gap:10px}.theme-toggle{padding:8px 9px}.theme-label{font-size:11px}}
+
+
+/* Melhor contraste dos cadastros na aba Parâmetros no modo noturno */
+body.dark-mode .param-form-card,
+body.dark-mode .param-list-card{background:#202d40;border-color:#40506a;color:#e7ecf5}
+body.dark-mode .param-card-head{background:#29374c;border-color:#40506a;color:#e5edfb}
+body.dark-mode .form-field label{color:#d7e1f0}
+body.dark-mode .form-field input,
+body.dark-mode .form-field select,
+body.dark-mode .form-field textarea,
+body.dark-mode .param-search{background:#172235;color:#f1f5fb;border-color:#52627c}
+body.dark-mode .param-search::placeholder,
+body.dark-mode .form-field input::placeholder,
+body.dark-mode .form-field textarea::placeholder{color:#aab8cc}
+body.dark-mode .param-tab{color:#cbd7eb}
+body.dark-mode .param-tab.active{color:#9fc2ff;border-color:#6ea1ff}
+body.dark-mode .param-table th,
+body.dark-mode .param-table td{background:#202d40;color:#e1e9f5;border-color:#40506a}
+body.dark-mode .param-table th{background:#29374c;color:#f0f4fb}
+body.dark-mode .param-empty{color:#aab8cc}
+body.dark-mode .table-action{background:#29374c;color:#e5edf8;border-color:#52627c}
+body.dark-mode .table-action.delete{background:#482d37;color:#ffc2c8;border-color:#80505a}
+body.dark-mode .type-chip{background:#263f68;color:#c7dcff}
+body.dark-mode .params-note{background:#27374d;color:#d7e3f5;border-color:#405573}
+body.dark-mode .params-intro h2{color:#e5edfb}
+body.dark-mode .params-intro p{color:#bdc9dc}
+
+
+/* dashboard de disponibilidade */
+.dashboard-content{padding:22px;min-height:0}
+.dashboard-intro{margin:0 0 18px}
+.dashboard-intro h2{margin:0 0 5px;color:#17366f;font-size:20px}
+.dashboard-intro p{margin:0;color:#667085;font-size:12px}
+.dashboard-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:stretch}
+.dashboard-type-card{border:1px solid #dfe3ea;border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 2px 8px #15264b0a}
+.dashboard-type-head{display:flex;align-items:center;gap:12px;padding:17px 16px;background:#f7f9fc;border-bottom:1px solid #e5e9f0}
+.dashboard-type-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#e9f0ff;font-size:27px;flex:0 0 auto}
+.dashboard-type-head h3{margin:0;color:#17366f;font-size:15px}
+.dashboard-type-head small{display:block;margin-top:4px;color:#667085;font-size:11px}
+.dashboard-status-list{padding:8px 15px 13px}
+.dashboard-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 1px;border-bottom:1px solid #edf0f4}
+.dashboard-status-row:last-child{border-bottom:0}
+.dashboard-status-name{display:flex;align-items:center;gap:9px;color:#475467;font-size:12px}
+.dashboard-status-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.dashboard-status-dot.available{background:#078b49}
+.dashboard-status-dot.request{background:#f0b800}
+.dashboard-status-dot.scheduled{background:#3975d7}
+.dashboard-status-dot.maintenance{background:#d7192d}
+.dashboard-status-value{font-size:20px;font-weight:800;color:#202635;font-variant-numeric:tabular-nums}
+.dashboard-type-head{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px 12px}
+.dashboard-type-title{display:flex;align-items:center;gap:10px;min-width:0}
+.dashboard-type-title h3{margin:0;font-size:16px;line-height:1.2}
+.dashboard-status-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dashboard-status-chip{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:7px;background:#f4f6f9;font-size:10px;color:#475467}
+.dashboard-status-chip span{flex:1;min-width:0;line-height:1.15}
+.dashboard-status-chip strong{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.dashboard-status-chip .dashboard-status-dot{width:8px;height:8px;flex:0 0 8px}
+.dashboard-status-chip.available{background:#edf8f1}
+.dashboard-status-chip.request{background:#fff7df}
+.dashboard-status-chip.scheduled{background:#edf3ff}
+.dashboard-status-chip.maintenance{background:#fff0f1}
+body.dark-mode .dashboard-status-chip{background:#26364b;color:#e5edf8}
+body.dark-mode .dashboard-status-chip.available{background:#193b32}
+body.dark-mode .dashboard-status-chip.request{background:#44391d}
+body.dark-mode .dashboard-status-chip.scheduled{background:#1e3557}
+body.dark-mode .dashboard-status-chip.maintenance{background:#492830}
+@media(max-width:520px){.dashboard-status-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-type-head{padding:12px}}
+.dashboard-vehicle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px;padding:14px}
+.dashboard-vehicle-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:91px;padding:9px 5px;border:1px solid #e3e8ef;border-radius:9px;background:#fbfcfe}
+.dashboard-vehicle-item svg{width:58px;height:42px;display:block;color:var(--vehicle-status-color);overflow:visible}
+.dashboard-vehicle-item strong{font-size:12px;line-height:1.1;color:#253044;letter-spacing:.2px}
+.dashboard-vehicle-item small{font-size:9px;color:#667085;text-align:center}
+.dashboard-vehicle-item.available{--vehicle-status-color:#078b49;border-color:#a8ddc1;background:#f0fbf5}
+.dashboard-vehicle-item.request{--vehicle-status-color:#d39a00;border-color:#f0d98d;background:#fff9e8}
+.dashboard-vehicle-item.scheduled{--vehicle-status-color:#3975d7;border-color:#b7cdf3;background:#f1f6ff}
+.dashboard-vehicle-item.maintenance{--vehicle-status-color:#d7192d;border-color:#f0b4bc;background:#fff2f3}
+.dashboard-vehicle-empty{padding:15px;text-align:center;color:#98a2b3;font-size:11px}
+body.dark-mode .dashboard-vehicle-item{background:#26364b;border-color:#40506a}
+body.dark-mode .dashboard-vehicle-item strong{color:#edf3fc}
+body.dark-mode .dashboard-vehicle-item small{color:#bdc9dc}
+body.dark-mode .dashboard-vehicle-item.available{background:#193b32;border-color:#28664d}
+body.dark-mode .dashboard-vehicle-item.request{background:#44391d;border-color:#796323}
+body.dark-mode .dashboard-vehicle-item.scheduled{background:#1e3557;border-color:#345b91}
+body.dark-mode .dashboard-vehicle-item.maintenance{background:#492830;border-color:#843d4a}
+.dashboard-empty{grid-column:1/-1;padding:32px;text-align:center;color:#667085;border:1px dashed #cbd3df;border-radius:10px}
+body.dark-mode .dashboard-content{color:#e7ecf5}
+body.dark-mode .dashboard-intro h2{color:#e5edfb}
+body.dark-mode .dashboard-intro p{color:#bdc9dc}
+body.dark-mode .dashboard-type-card{background:#202d40;border-color:#40506a;box-shadow:0 2px 10px #0003}
+body.dark-mode .dashboard-type-head{background:#29374c;border-color:#40506a}
+body.dark-mode .dashboard-type-icon{background:#263f68}
+body.dark-mode .dashboard-type-head h3{color:#e5edfb}
+body.dark-mode .dashboard-type-head small{color:#bdc9dc}
+body.dark-mode .dashboard-status-row{border-color:#40506a}
+body.dark-mode .dashboard-status-name{color:#cbd7e8}
+body.dark-mode .dashboard-status-value{color:#f0f4fb}
+body.dark-mode .dashboard-empty{color:#bdc9dc;border-color:#52627c}
+@media(max-width:680px){.dashboard-content{padding:14px 10px}.dashboard-types{grid-template-columns:1fr}}
+
+
+/* Navegação lateral direita e cabeçalho simplificado */
+.heading-actions{display:flex;align-items:center;gap:12px}
+.account-block{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
+.auth-user-name{font-size:12px;font-weight:700;color:#344054;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-link{border:0;background:transparent;color:#344054;font-size:11px;text-decoration:underline;padding:2px 0;cursor:pointer}
+.theme-toggle.theme-icon-only{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;font-size:21px}
+.main-menu{position:fixed;z-index:1000;left:12px;right:auto;top:112px;transform:none;display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0;padding:8px;background:#e8edf6;border:1px solid #d8e0ee;border-radius:12px;width:166px;max-width:none;box-shadow:0 5px 22px #15264b22;transition:width .18s ease}
+.menu-collapse{height:34px;border:0;border-radius:7px;background:#d5dfef;color:#17366f;font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.menu-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px}
+.menu-btn span{display:inline}
+.main-menu.collapsed{width:54px}
+.main-menu.collapsed .menu-collapse{font-size:0}
+.main-menu.collapsed .menu-collapse::before{content:"☰";font-size:18px}
+.main-menu.collapsed .menu-btn{justify-content:center;padding:11px 4px}
+.main-menu.collapsed .menu-btn span{display:none}
+.main-menu.collapsed .menu-btn::before{content:attr(data-icon);font-size:19px;line-height:20px}
+body.dark-mode .auth-user-name,body.dark-mode .logout-link{color:#e7ecf5}
+body.dark-mode .menu-collapse{background:#30425d;color:#edf3ff}
+@media(max-width:680px){
+  .page{padding:10px 8px}
+  .heading{align-items:flex-start}
+  .heading-actions{gap:7px}
+  .auth-user-name{max-width:120px}
+  .main-menu{left:6px;right:auto;top:88px;width:146px}
+  .main-menu.collapsed{width:48px}
+}
+
+body.dark-mode .history-intro,body.dark-mode .history-filters label,body.dark-mode .history-total{color:#c5cede}
+body.dark-mode .history-filters input,body.dark-mode .history-filters select,body.dark-mode .history-table{background:#202938;color:#e8edf5;border-color:#465164}
+body.dark-mode .history-table td{border-color:#465164}
+body.dark-mode .history-table tbody tr:nth-child(even){background:#273346}
+</style>
+<style>
+.auth-locked .page{display:none!important}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#092d82,#1458d4)}
+.login-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:32px;box-shadow:0 18px 55px #061c4a55}
+.login-brand{font-size:30px;font-weight:900;letter-spacing:-1px;color:#092d82;text-align:center}
+.login-card h2{margin:12px 0 5px;text-align:center;color:#202635;font-size:22px}
+.login-subtitle{text-align:center;color:#667085;font-size:13px;margin:0 0 24px}
+.login-field{display:block;margin:0 0 15px}
+.login-field span{display:block;font-size:12px;font-weight:700;color:#344054;margin-bottom:6px}
+.login-field input{width:100%;height:44px;border:1px solid #cfd6e2;border-radius:8px;padding:0 12px;font-size:14px;outline:none}
+.login-field input:focus{border-color:#1458d4;box-shadow:0 0 0 3px #1458d422}
+.login-submit{width:100%;height:46px;border:0;border-radius:8px;background:#092d82;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.login-submit:disabled{opacity:.65;cursor:wait}
+.login-error{display:none;margin:0 0 14px;padding:10px 12px;border-radius:8px;background:#fff0f1;color:#b42332;font-size:12px;line-height:1.4}
+.login-error.show{display:block}
+.login-foot{margin:18px 0 0;text-align:center;color:#98a2b3;font-size:11px}
+.auth-user-name{font-weight:700}
+.auth-role-label{font-size:11px;opacity:.9}
+@media(max-width:480px){.login-card{padding:25px 20px}}
+</style>
+<style>
+.permission-notice{display:none;margin:0 0 12px;padding:9px 12px;border:1px solid #d7e1f2;border-radius:7px;background:#f3f7ff;color:#294777;font-size:12px}
+.permission-notice.show{display:block}
+.permission-readonly{opacity:.58!important;cursor:not-allowed!important}
+body.dark-mode .permission-notice{background:#1e3557;border-color:#345b91;color:#dce8ff}
+</style>
+<style>
+.access-help{display:none!important;font-size:12px;color:#667085;line-height:1.5;margin:4px 0 14px}
+.access-table-wrap{overflow-x:auto;border:1px solid #e0e5ed;border-radius:8px}
+.access-table{min-width:420px;margin:0}
+.access-table th,.access-table td{text-align:center;padding:11px 12px}
+.access-table th:first-child,.access-table td:first-child{text-align:left}
+.access-check{width:18px;height:18px;accent-color:#1458d4;cursor:pointer}
+.access-check:disabled{cursor:not-allowed;opacity:.55}
+.access-actions{margin-top:14px}
+.access-admin-note{display:none!important;font-size:11px;color:#667085;margin:12px 0 0;line-height:1.45}
+.access-feedback{font-size:12px;font-weight:700;margin-top:10px;color:#078b49;min-height:16px}
+body.dark-mode .access-help,body.dark-mode .access-admin-note{color:#bdc9dc}
+body.dark-mode .access-table-wrap{border-color:#40506a}
+</style>
+<style>\n
+/* Melhorias de contraste no modal de solicitação em modo escuro */
+body.dark-mode .request-modal .request-modal-head h2{color:#f0f5ff}
+body.dark-mode .request-modal .request-modal-head p{color:#bdc9dc}
+body.dark-mode .request-modal .request-field label{color:#e2eaf7}
+body.dark-mode .request-modal .request-pick-box{background:#1a2638;border-color:#52627c}
+body.dark-mode .request-modal .request-box-title{background:#293a52;border-color:#52627c;color:#f0f5ff}
+body.dark-mode .request-modal .request-box-title span{background:#3a5274;color:#f0f5ff}
+body.dark-mode .request-modal .request-vehicle-list{background:#1a2638}
+body.dark-mode .request-modal .request-vehicle-option{background:#25354b;border-color:#465a76;color:#edf3fc}
+body.dark-mode .request-modal .request-vehicle-option:hover{background:#304765;border-color:#78a7ed}
+body.dark-mode .request-modal .request-vehicle-option input{accent-color:#78a7ed}
+body.dark-mode .request-modal .request-selected-item{background:#1d4037;border-color:#36745e;color:#e2fff1}
+body.dark-mode .request-modal .request-placeholder{color:#b7c5d9}
+body.dark-mode .request-modal .request-field select,
+body.dark-mode .request-modal .request-field textarea{background:#172235;color:#f0f5ff;border-color:#52627c}
+body.dark-mode .request-modal .request-field select option{background:#172235;color:#f0f5ff}
+body.dark-mode .request-modal .modal-close{color:#d4deed}
+</style>
+<style>
+
+/* Menu lateral em coluna, integrado ao layout principal */
+.workspace-layout{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:start;gap:16px;min-width:0}
+.workspace-layout>.screen-grid{min-width:0;width:100%}
+.workspace-layout>.main-menu{position:sticky;top:16px;left:auto;right:auto;transform:none;width:190px;max-width:none;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:10px;background:#e8edf6;border:1px solid #d8e0ee;border-radius:12px;box-shadow:0 3px 14px #15264b12;transition:width .18s ease}
+.workspace-layout>.main-menu .menu-collapse{height:36px;text-align:right;padding:0 12px}
+.workspace-layout>.main-menu .menu-btn{width:100%;min-height:44px;justify-content:flex-start;text-align:left;padding:11px 12px}
+.workspace-layout>.main-menu.collapsed{width:64px}
+.workspace-layout>.main-menu.collapsed .menu-btn{justify-content:center;padding:11px 4px}
+.workspace-layout>.main-menu.collapsed .menu-btn span{display:none}
+.workspace-layout>.main-menu.collapsed .menu-btn::before{content:attr(data-icon);font-size:19px;line-height:20px}
+body.dark-mode .workspace-layout>.main-menu{background:#1b2638;border-color:#344258}
+body.dark-mode .workspace-layout>.main-menu .menu-collapse{background:#30425d;color:#edf3ff}
+@media(max-width:900px){
+  .workspace-layout{grid-template-columns:62px minmax(0,1fr);gap:10px}
+  .workspace-layout>.main-menu{width:62px;padding:7px;min-height:calc(100vh - 130px)}
+  .workspace-layout>.main-menu .menu-collapse{font-size:0;text-align:center;padding:0}
+  .workspace-layout>.main-menu .menu-collapse::before{content:"☰";font-size:18px}
+  .workspace-layout>.main-menu .menu-btn{justify-content:center;padding:11px 4px}
+  .workspace-layout>.main-menu .menu-btn span{display:none}
+  .workspace-layout>.main-menu .menu-btn::before{content:attr(data-icon);font-size:19px;line-height:20px}
+  .workspace-layout>.main-menu.collapsed{width:52px}
+}
+@media(max-width:600px){
+  .page{padding:10px 8px}
+  .workspace-layout{grid-template-columns:52px minmax(0,1fr);gap:7px}
+  .workspace-layout>.main-menu{width:52px;padding:5px}
+  .workspace-layout>.main-menu.collapsed{width:46px}
+  .workspace-layout>.screen-grid{overflow:hidden}
+}
+.vehicle{align-items:flex-start}
+.vehicle-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.vehicle-name{font-weight:700}
+.vehicle-status-caption{font-size:10px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.vehicle-status-caption.status-available{color:#16834a}
+.vehicle-status-caption.status-scheduled{color:#2874d0}
+.vehicle-status-caption.status-pending{color:#b7791f}
+.vehicle-status-caption.status-maintenance{color:#d04444}
+body.dark-mode .vehicle-status-caption.status-available{color:#62d99a}
+body.dark-mode .vehicle-status-caption.status-scheduled{color:#80b5ff}
+body.dark-mode .vehicle-status-caption.status-pending{color:#f2c66d}
+body.dark-mode .vehicle-status-caption.status-maintenance{color:#ff8585}
+
+</style>
+
+<style id="menu-horizontal-final-fix">
+/* Restaura o menu original em linha, acima dos paineis */
+.main-menu,
+.main-menu.collapsed {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  float: none !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 0 12px 0 !important;
+  padding: 5px !important;
+  box-shadow: none !important;
+  z-index: auto !important;
+}
+.main-menu .menu-btn,
+.main-menu.collapsed .menu-btn {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 10px 24px !important;
+  text-align: center !important;
+}
+.main-menu .menu-btn span,
+.main-menu.collapsed .menu-btn span {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.main-menu .menu-btn::before,
+.main-menu.collapsed .menu-btn::before {
+  content: none !important;
+  display: none !important;
+}
+.main-menu .menu-collapse { display: none !important; }
+@media (max-width: 680px) {
+  .main-menu,
+  .main-menu.collapsed { width: 100% !important; }
+  .main-menu .menu-btn,
+  .main-menu.collapsed .menu-btn {
+    flex: 1 1 auto !important;
+    padding: 10px 8px !important;
+  }
+}
+</style>
+
+
+<style id="menu-icons-collapse">
+.menu-bar{
+  display:flex;align-items:center;gap:8px;
+  width:max-content;max-width:100%;margin:0 0 12px 0;
+}
+.menu-bar .main-menu{margin:0!important}
+.menu-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 34px;width:34px;height:38px;padding:0;
+  border:1px solid #cbd5e1;border-radius:8px;
+  background:#e8edf6;color:#24324a;cursor:pointer;
+  font-size:25px;line-height:1;transition:background .15s ease;
+}
+.menu-toggle:hover{background:#dce5f2}
+.menu-toggle-arrow{display:block;transform:rotate(0deg);transition:transform .18s ease}
+.menu-bar.is-collapsed .menu-toggle-arrow{transform:rotate(180deg)}
+.main-menu .menu-btn{gap:9px!important}
+.main-menu .menu-icon{display:inline-flex!important;align-items:center;justify-content:center;font-size:16px;line-height:1;min-width:20px}
+.main-menu .menu-label{display:inline!important}
+.menu-bar.is-collapsed .main-menu{display:none!important}
+@media(max-width:680px){
+  .menu-bar{width:100%;align-items:flex-start}
+  .menu-bar .main-menu{width:100%!important}
+  .menu-bar .menu-toggle{flex:0 0 34px}
+}
+body.dark-mode .menu-toggle{background:#26364c;border-color:#43536b;color:#edf3ff}
+body.dark-mode .menu-toggle:hover{background:#344760}
+</style>
+
+
+<style id="parameter-sort-and-maintenance-layout">
+.param-list-tools{flex-wrap:wrap}
+.param-sort{min-width:88px;max-width:105px;padding:9px 8px;border:1px solid #d5dbe5;border-radius:6px;background:#fff;color:#344054;font:inherit;font-size:12px}
+.request-card .actions{display:flex;gap:7px;flex-wrap:wrap}
+.request-card .actions button{flex:1 1 auto}
+body.dark-mode .param-sort{background:#172235;color:#e7ecf5;border-color:#4a5b74}
+</style>
+
+</head>
+<body class="auth-locked">
+<div class="login-screen" id="login-screen">
+  <form class="login-card" id="login-form">
+    <div class="login-brand">JBS</div>
+    <h2>Painel de Operações</h2>
+    <p class="login-subtitle">Entre com seu usuário e senha</p>
+    <div class="login-error" id="login-error" role="alert"></div>
+    <label class="login-field"><span>E-mail</span><input id="login-email" type="email" autocomplete="username" required placeholder="seu.email@empresa.com"></label>
+    <label class="login-field"><span>Senha</span><input id="login-password" type="password" autocomplete="current-password" required placeholder="Digite sua senha"></label>
+    <button class="login-submit" id="login-submit" type="submit">Entrar</button>
+    <p class="login-foot">Acesso restrito a colaboradores autorizados</p>
+  </form>
+</div>
+<main class="page">
+  <header class="heading"><div><h1>Disponibilidade de Equipamentos</h1></div><div class="heading-actions"><button type="button" class="theme-toggle theme-icon-only" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button><div class="account-block"><span id="auth-user-label" class="auth-user-name"></span><button type="button" class="logout-link" id="logout-button" title="Sair do sistema">Sair</button></div></div></header>
+  <div class="menu-bar" id="menu-bar">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Recolher menu" aria-expanded="true" title="Recolher menu">
+      <span class="menu-toggle-arrow" aria-hidden="true">‹</span>
+    </button>
+    <nav class="main-menu" id="main-menu" aria-label="Menu principal">
+      <button class="menu-btn active" type="button" data-screen="operations" aria-label="Operações" aria-selected="true"><span class="menu-icon" aria-hidden="true">⚙️</span><span class="menu-label">Operações</span></button>
+      <button class="menu-btn" type="button" data-screen="maintenance" aria-label="Manutenção" aria-selected="false"><span class="menu-icon" aria-hidden="true">🔧</span><span class="menu-label">Manutenção</span></button>
+      <button class="menu-btn" type="button" data-screen="parameters" aria-label="Parâmetros" aria-selected="false"><span class="menu-icon" aria-hidden="true">🎛️</span><span class="menu-label">Parâmetros</span></button>
+      <button class="menu-btn" type="button" data-screen="dashboard" aria-label="Dashboard" aria-selected="false"><span class="menu-icon" aria-hidden="true">📊</span><span class="menu-label">Dashboard</span></button>
+      <button class="menu-btn" type="button" data-screen="history" aria-label="Histórico" aria-selected="false"><span class="menu-icon" aria-hidden="true">📋</span><span class="menu-label">Histórico</span></button>
+    </nav>
+  </div>
+  <div class="screen-grid">
+    <section class="screen active" id="operations" aria-label="Página de Operações">
+        <div class="appbar"><div class="brand">JBS</div><div class="app-title">Disponibilidade de Equipamentos</div><div class="user"><span class="avatar">●</span> Operações⌄</div></div>
+        <div class="content">
+          <div class="legend"><div class="legend-item"><i class="dot green"></i>Disponível</div><div class="legend-item"><i class="dot yellow"></i>Aguardando aprovação</div><div class="legend-item"><i class="dot blue"></i>Agendado</div><div class="legend-item"><i class="dot red"></i>Em manutenção</div></div>
+          <div class="summary-row">
+            <div class="summary">
+              <div class="metric available"><div class="metric-icon">✓</div><div><small>Disponíveis</small><strong id="total-available">0</strong></div></div>
+              <div class="metric pending"><div class="metric-icon">◷</div><div><small>Em solicitação</small><strong id="total-request">0</strong></div></div>
+              <div class="metric scheduled"><div class="metric-icon">▣</div><div><small>Agendados</small><strong id="total-scheduled">0</strong></div></div>
+              <div class="metric repair"><div class="metric-icon">⚒</div><div><small>Em manutenção</small><strong id="total-maintenance">0</strong></div></div>
+            </div>
+            <button class="primary" id="open-analysis-modal" type="button">Analisar solicitações</button>
+          </div>
+          <div class="fleet" id="operations-fleet">
+            <div class="fleet-col" data-fleet-type="Reach Stacker">
+<div class="fleet-head">
+<div class="fleet-filterbar" aria-label="Filtrar RS por status">
+<button class="fleet-filter" type="button" data-status-filter="available" title="Disponíveis"><i class="dot green"></i><span class="fleet-filter-count" data-count="available">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="request" title="Em solicitação"><i class="dot yellow"></i><span class="fleet-filter-count" data-count="request">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="scheduled" title="Agendados"><i class="dot blue"></i><span class="fleet-filter-count" data-count="scheduled">0</span></button><button class="fleet-filter" type="button" data-status-filter="maintenance" title="Em manutenção"><i class="dot red"></i><span class="fleet-filter-count" data-count="maintenance">0</span></button>
+</div>
+<strong class="fleet-title">RS</strong>
+<button type="button" class="fleet-clear" title="Limpar filtro desta coluna" hidden>Limpar</button>
+</div>
+<div class="fleet-vehicles"></div></div>
+            <div class="fleet-col" data-fleet-type="Caminhão">
+<div class="fleet-head">
+<div class="fleet-filterbar" aria-label="Filtrar CAM por status">
+<button class="fleet-filter" type="button" data-status-filter="available" title="Disponíveis"><i class="dot green"></i><span class="fleet-filter-count" data-count="available">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="request" title="Em solicitação"><i class="dot yellow"></i><span class="fleet-filter-count" data-count="request">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="scheduled" title="Agendados"><i class="dot blue"></i><span class="fleet-filter-count" data-count="scheduled">0</span></button><button class="fleet-filter" type="button" data-status-filter="maintenance" title="Em manutenção"><i class="dot red"></i><span class="fleet-filter-count" data-count="maintenance">0</span></button>
+</div>
+<strong class="fleet-title">CAM</strong>
+<button type="button" class="fleet-clear" title="Limpar filtro desta coluna" hidden>Limpar</button>
+</div>
+<div class="fleet-vehicles"></div></div>
+            <div class="fleet-col" data-fleet-type="Bomb Cart">
+<div class="fleet-head">
+<div class="fleet-filterbar" aria-label="Filtrar BBC por status">
+<button class="fleet-filter" type="button" data-status-filter="available" title="Disponíveis"><i class="dot green"></i><span class="fleet-filter-count" data-count="available">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="request" title="Em solicitação"><i class="dot yellow"></i><span class="fleet-filter-count" data-count="request">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="scheduled" title="Agendados"><i class="dot blue"></i><span class="fleet-filter-count" data-count="scheduled">0</span></button><button class="fleet-filter" type="button" data-status-filter="maintenance" title="Em manutenção"><i class="dot red"></i><span class="fleet-filter-count" data-count="maintenance">0</span></button>
+</div>
+<strong class="fleet-title">BBC</strong>
+<button type="button" class="fleet-clear" title="Limpar filtro desta coluna" hidden>Limpar</button>
+</div>
+<div class="fleet-vehicles"></div></div>
+            <div class="fleet-col" data-fleet-type="Guindaste">
+<div class="fleet-head">
+<div class="fleet-filterbar" aria-label="Filtrar GUIN por status">
+<button class="fleet-filter" type="button" data-status-filter="available" title="Disponíveis"><i class="dot green"></i><span class="fleet-filter-count" data-count="available">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="request" title="Em solicitação"><i class="dot yellow"></i><span class="fleet-filter-count" data-count="request">0</span></button>
+<button class="fleet-filter" type="button" data-status-filter="scheduled" title="Agendados"><i class="dot blue"></i><span class="fleet-filter-count" data-count="scheduled">0</span></button><button class="fleet-filter" type="button" data-status-filter="maintenance" title="Em manutenção"><i class="dot red"></i><span class="fleet-filter-count" data-count="maintenance">0</span></button>
+</div>
+<strong class="fleet-title">GUIN</strong>
+<button type="button" class="fleet-clear" title="Limpar filtro desta coluna" hidden>Limpar</button>
+</div>
+<div class="fleet-vehicles"></div></div>
+          </div>
+        </div>
+      <div class="request-modal-backdrop" id="analysis-modal" hidden>
+        <section class="request-modal analysis-dialog" role="dialog" aria-modal="true" aria-labelledby="analysis-title">
+          <div class="request-modal-head">
+            <div><h2 id="analysis-title">Analisar solicitações</h2><p>Revise cada solicitação e defina a decisão da Operação</p></div>
+            <button type="button" class="modal-close" id="close-analysis-modal" aria-label="Fechar">×</button>
+          </div>
+          <div class="analysis-filter">
+            <strong>Filtrar por tipo de veículo</strong>
+            <div id="analysis-type-filters" class="analysis-type-filters"></div>
+            <small>Se nenhum tipo for selecionado, todas as solicitações pendentes serão exibidas.</small>
+          </div>
+          <div id="analysis-request-list" class="analysis-request-list"></div>
+          <div class="request-modal-actions">
+            <button type="button" class="secondary" id="back-analysis">Voltar</button>
+            <button type="button" class="primary" id="finalize-analysis">Finalizar análise</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="screen" id="maintenance" aria-label="Página de Manutenção">
+        <div class="appbar"><div class="brand">JBS</div><div class="app-title">Solicitações de Manutenção</div><div class="user"><span class="avatar">●</span> Manutenção⌄</div></div>
+        <div class="maintenance-content">
+          <div class="maint-top"><button class="primary" id="open-request-modal" type="button">＋ Nova solicitação</button></div>
+          <div class="maint-columns">
+            <div class="status-column">
+              <div class="column-head pending-head">Pendente <span class="count yellow" id="pending-count">0</span></div>
+              <div id="pending-requests" class="request-list"></div>
+            </div>
+            <div class="status-column">
+              <div class="column-head approved-head">Aprovado <span class="count blue" id="approved-count">0</span></div>
+              <div id="approved-requests" class="request-list"></div>
+            </div>
+            <div class="status-column">
+              <div class="column-head maintenance-head">Em Manutenção <span class="count maintenance-count" id="in-maintenance-count">0</span></div>
+              <div id="in-maintenance-requests" class="request-list"></div>
+            </div>
+            <div class="status-column">
+              <div class="column-head rejected-head">Reprovado <span class="count red" id="rejected-count">0</span></div>
+              <div id="rejected-requests" class="rejected-list"></div>
+            </div>
+          </div>
+          <div class="history"><b>ⓘ</b> Histórico armazenado: até 1.000 ocorrências</div>
+<div class="request-modal-backdrop" id="request-modal" hidden>
+  <section class="request-modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+    <div class="request-modal-head">
+      <div><h2 id="request-modal-title">Nova solicitação de manutenção</h2><p>Selecione os equipamentos e informe o motivo da solicitação</p></div>
+      <button type="button" class="modal-close" id="close-request-modal" aria-label="Fechar">×</button>
+    </div>
+    <form id="new-request-form" class="request-form">
+      <div class="request-field">
+        <label for="request-vehicle-type">1. Tipo de veículo</label>
+        <select id="request-vehicle-type" required><option value="">Selecione o tipo de veículo</option></select>
+      </div>
+      <div class="request-pick-grid">
+        <div class="request-pick-box">
+          <div class="request-box-title">Veículos liberados <span id="available-vehicle-count">0</span></div>
+          <div id="available-vehicle-list" class="request-vehicle-list"><p class="request-placeholder">Selecione primeiro o tipo de veículo.</p></div>
+        </div>
+        <div class="request-pick-box selected-box">
+          <div class="request-box-title">Veículos selecionados <span id="selected-vehicle-count">0</span></div>
+          <div id="selected-vehicle-list" class="request-vehicle-list"><p class="request-placeholder">Nenhum veículo selecionado.</p></div>
+        </div>
+      </div>
+      <div class="request-field">
+        <label for="request-reason">2. Motivo da solicitação</label>
+        <select id="request-reason" required><option value="">Selecione o motivo</option></select>
+      </div>
+      <div class="request-date-grid">
+        <div class="request-field">
+          <label for="request-start">3. Data e hora de início</label>
+          <input id="request-start" type="datetime-local" required>
+        </div>
+        <div class="request-field">
+          <label for="request-end">4. Data e hora de fim</label>
+          <input id="request-end" type="datetime-local" required>
+        </div>
+      </div>
+      <div class="request-field">
+        <label for="request-observation">5. Observações</label>
+        <textarea id="request-observation" rows="4" placeholder="Descreva detalhes da solicitação..."></textarea>
+      </div>
+      <div class="request-modal-actions">
+        <button type="button" class="secondary" id="cancel-request">Cancelar</button>
+        <button type="submit" class="primary" id="submit-request">Registrar solicitação</button>
+      </div>
+    </form>
+  </section>
+</div>
+<div class="request-modal-backdrop" id="cancel-request-modal" hidden>
+  <section class="request-modal cancel-request-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-request-title">
+    <div class="request-modal-head">
+      <div><h2 id="cancel-request-title">Cancelar solicitação</h2><p>Informe o motivo do cancelamento</p></div>
+      <button type="button" class="modal-close" id="close-cancel-modal" aria-label="Fechar">×</button>
+    </div>
+    <form id="cancel-request-form" class="request-form">
+      <div class="request-field">
+        <label for="cancel-request-reason">Motivo do cancelamento</label>
+        <textarea id="cancel-request-reason" rows="4" placeholder="Descreva o motivo do cancelamento..." required></textarea>
+      </div>
+      <div class="request-modal-actions">
+        <button type="button" class="secondary" id="back-cancel-modal">Voltar</button>
+        <button type="submit" class="primary danger-primary">Confirmar cancelamento</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+        </div>
+    </section>
+
+    <section class="screen" id="parameters" aria-label="Página de Parâmetros">
+      <div class="appbar"><div class="brand">JBS</div><div class="app-title">Parâmetros do Sistema</div><div class="user"><span class="avatar">●</span> Administração⌄</div></div>
+      <div class="params-content">
+        <nav class="param-tabs" aria-label="Cadastros de parâmetros">
+          <button class="param-tab active" type="button" data-param="vehicles">Veículos</button>
+          <button class="param-tab" type="button" data-param="types">Tipos de veículo</button>
+          <button class="param-tab" type="button" data-param="reasons">Motivos</button>
+          <button class="param-tab" type="button" data-param="access" id="access-param-tab">Controle de acesso</button>
+        </nav>
+
+        <div class="param-panel active" id="param-vehicles">
+          <div class="param-layout">
+            <div class="param-form-card"><div class="param-card-head">Cadastrar veículo</div>
+              <form class="param-form" id="vehicle-form">
+                <input type="hidden" name="editId">
+                <div class="form-field"><label for="vehicle-prefix">Prefixo / identificação</label><input id="vehicle-prefix" name="prefix" placeholder="Ex.: RS-01" required maxlength="30"></div>
+                <div class="form-field"><label for="vehicle-type">Tipo de veículo</label><select id="vehicle-type" name="type" required><option value="">Selecione um tipo</option></select></div>
+                <div class="form-field"><label for="vehicle-description">Descrição (opcional)</label><input id="vehicle-description" name="description" placeholder="Ex.: Caminhão basculante"></div>
+                <div class="form-actions"><button class="primary" type="submit">Salvar veículo</button><button class="secondary" type="reset">Limpar</button></div>
+              </form>
+            </div>
+            <div class="param-list-card"><div class="param-card-head">Veículos cadastrados</div><div class="param-list-tools"><input class="param-search" data-search="vehicles" placeholder="Buscar veículo..."><select class="param-sort" data-sort="vehicles" aria-label="Ordenar veículos"><option value="asc">A a Z</option><option value="desc">Z a A</option></select><span class="param-count" id="vehicle-count">0 registros</span></div><div class="param-table-wrap"><table class="param-table"><thead><tr><th>Prefixo</th><th>Tipo</th><th>Descrição</th><th>Ações</th></tr></thead><tbody id="vehicle-rows"></tbody></table></div></div>
+          </div>
+        </div>
+
+        <div class="param-panel" id="param-types">
+          <div class="param-layout">
+            <div class="param-form-card"><div class="param-card-head">Cadastrar tipo de veículo</div>
+              <form class="param-form" id="type-form">
+                <input type="hidden" name="editId">
+                <div class="form-field"><label for="type-name">Nome do tipo</label><input id="type-name" name="name" placeholder="Ex.: RS, CAM, BBC, GUIN" required maxlength="40"></div>
+                <div class="form-field"><label for="type-description">Descrição (opcional)</label><input id="type-description" name="description" placeholder="Descreva a categoria"></div>
+                <div class="form-actions"><button class="primary" type="submit">Salvar tipo</button><button class="secondary" type="reset">Limpar</button></div>
+              </form>
+            </div>
+            <div class="param-list-card"><div class="param-card-head">Tipos cadastrados</div><div class="param-list-tools"><input class="param-search" data-search="types" placeholder="Buscar tipo..."><select class="param-sort" data-sort="types" aria-label="Ordenar tipos"><option value="asc">A a Z</option><option value="desc">Z a A</option></select><span class="param-count" id="type-count">0 registros</span></div><div class="param-table-wrap"><table class="param-table"><thead><tr><th>Tipo</th><th>Descrição</th><th>Ações</th></tr></thead><tbody id="type-rows"></tbody></table></div></div>
+          </div>
+        </div>
+
+        <div class="param-panel" id="param-reasons">
+          <div class="param-layout">
+            <div class="param-form-card"><div class="param-card-head">Cadastrar motivo</div>
+              <form class="param-form" id="reason-form">
+                <input type="hidden" name="editId">
+                <div class="form-field"><label for="reason-name">Nome do motivo</label><input id="reason-name" name="name" placeholder="Ex.: Conflito com operação" required maxlength="80"></div>
+                <div class="form-field"><label for="reason-type">Tipo</label><select id="reason-type" name="type" required><option value="Solicitação">Solicitação</option><option value="Revisão">Revisão</option></select></div>
+                <div class="form-field"><label for="reason-description">Descrição (opcional)</label><textarea id="reason-description" name="description" rows="3" placeholder="Detalhes ou orientação de uso"></textarea></div>
+                <div class="form-actions"><button class="primary" type="submit">Salvar motivo</button><button class="secondary" type="reset">Limpar</button></div>
+              </form>
+            </div>
+            <div class="param-list-card"><div class="param-card-head">Motivos cadastrados</div><div class="param-list-tools"><input class="param-search" data-search="reasons" placeholder="Buscar motivo..."><select class="param-sort" data-sort="reasons" aria-label="Ordenar motivos"><option value="asc">A a Z</option><option value="desc">Z a A</option></select><span class="param-count" id="reason-count">0 registros</span></div><div class="param-table-wrap"><table class="param-table"><thead><tr><th>Motivo</th><th>Tipo</th><th>Descrição</th><th>Ações</th></tr></thead><tbody id="reason-rows"></tbody></table></div></div>
+          </div>
+        </div>
+
+        <div class="param-panel" id="param-access">
+          <div class="param-layout">
+            <div class="param-form-card">
+              <div class="param-card-head">Permissões por perfil</div>
+              <div class="form-field">
+                <label for="access-profile-select">Perfil que deseja configurar</label>
+                <select id="access-profile-select">
+                  <option value="Operações">Operações</option>
+                  <option value="Manutenção">Manutenção</option>
+                  <option value="Visualização">Visualização</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+              <p class="access-help" aria-hidden="true"></p>
+              <div class="access-table-wrap">
+                <table class="param-table access-table">
+                  <thead><tr><th>Área do sistema</th><th>Visualizar</th><th>Editar</th></tr></thead>
+                  <tbody id="access-permission-rows"></tbody>
+                </table>
+              </div>
+              <div class="form-actions access-actions">
+                <button class="primary" type="button" id="save-access-permissions">Salvar permissões</button>
+                <button class="secondary" type="button" id="reset-access-permissions">Restaurar padrão</button>
+              </div>
+              <p class="access-admin-note" id="access-admin-note" aria-hidden="true"></p>
+              <div class="access-feedback" id="access-feedback" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="screen" id="dashboard" aria-label="Dashboard de disponibilidade">
+      <div class="appbar"><div class="brand">JBS</div><div class="app-title">Dashboard de Disponibilidade</div><div class="user"><span class="avatar">●</span> Visão geral⌄</div></div>
+      <div class="dashboard-content">
+        <div class="dashboard-types" id="dashboard-types"></div>
+      </div>
+    </section>
+    <section class="screen" id="history" aria-label="Histórico de eventos">
+      <div class="appbar"><div class="brand">JBS</div><div class="app-title">Histórico de Eventos</div><div class="user"><span class="avatar">●</span> Auditoria⌄</div></div>
+      <div class="history-content">
+        <div class="history-intro">Consulte as solicitações e todas as mudanças de status dos equipamentos.</div>
+        <div class="history-filters">
+          <label>Veículo<select id="history-filter-vehicle"><option value="">Todos os veículos</option></select></label>
+          <label>Data inicial<input id="history-filter-start" type="date"></label>
+          <label>Data final<input id="history-filter-end" type="date"></label>
+          <label>Tipo de veículo<select id="history-filter-type"><option value="">Todos os tipos</option></select></label>
+          <label>Usuário<select id="history-filter-user"><option value="">Todos os usuários</option></select></label>
+          <button type="button" class="secondary" id="history-clear-filters">Limpar filtros</button>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>Data e hora</th><th>Evento</th><th>Veículo</th><th>Tipo</th><th>Usuário</th><th>Detalhes</th></tr></thead>
+            <tbody id="history-table-body"><tr><td colspan="6" class="history-empty">Carregando histórico...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="history-total" id="history-total">0 eventos</div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const menuBar=document.getElementById("menu-bar");
+const menuToggle=document.getElementById("menu-toggle");
+if(menuBar&&menuToggle){
+  menuToggle.addEventListener("click",()=>{
+    const collapsed=menuBar.classList.toggle("is-collapsed");
+    menuToggle.setAttribute("aria-expanded",String(!collapsed));
+    menuToggle.setAttribute("aria-label",collapsed?"Expandir menu":"Recolher menu");
+    menuToggle.setAttribute("title",collapsed?"Expandir menu":"Recolher menu");
+    const arrow=menuToggle.querySelector(".menu-toggle-arrow");
+    if(arrow)arrow.textContent=collapsed?"›":"‹";
+  });
+}
+document.querySelectorAll(".menu-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.screen;
+    document.querySelectorAll(".menu-btn").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-selected", String(selected));
+    });
+    document.querySelectorAll(".screen").forEach((screen) => screen.classList.toggle("active", screen.id === target));
+    if(target==="history")renderHistory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll(".param-tab").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".param-tab").forEach((tab) => tab.classList.toggle("active", tab === button));
+    document.querySelectorAll(".param-panel").forEach((panel) => panel.classList.toggle("active", panel.id === "param-" + button.dataset.param));
+  });
+});
+
+// Cache local para a interface. Após o login, o Firestore passa a ser a fonte principal.
+const readParameterData = (key) => {
+  try { return JSON.parse(localStorage.getItem("jbs_param_" + key) || "[]"); }
+  catch { return []; }
+};
+const parameterData = {
+  vehicles: readParameterData("vehicles"),
+  types: readParameterData("types"),
+  reasons: readParameterData("reasons")
+};
+const labels = {vehicles:"veículo", types:"tipo", reasons:"motivo"};
+let operationalDataLoaded = false;
+let operationalSubscriptions = [];
+const firestoreCollectionByKey = {vehicles:"equipamentos", types:"tipos", reasons:"motivos"};
+function clearOperationalSubscriptions(){
+  operationalSubscriptions.forEach(unsubscribe=>{try{unsubscribe();}catch(error){}});
+  operationalSubscriptions=[];
+}
+function stopOperationalSubscriptions(){
+  clearOperationalSubscriptions();
+  operationalDataLoaded=false;
+}
+document.addEventListener("firebase-session-ended",stopOperationalSubscriptions);
+function applyRemoteCollection(collectionName, records){
+  if(!operationalDataLoaded)return;
+  const key=Object.keys(firestoreCollectionByKey).find(item=>firestoreCollectionByKey[item]===collectionName);
+  if(key){
+    parameterData[key].splice(0,parameterData[key].length,...records);
+    localStorage.setItem("jbs_param_"+key,JSON.stringify(parameterData[key]));
+  }else if(collectionName==="solicitacoes"){
+    maintenanceRequestsCache.splice(0,maintenanceRequestsCache.length,...records);
+    localStorage.setItem("jbs_maintenance_requests",JSON.stringify(maintenanceRequestsCache));
+  }else if(collectionName==="historico"){
+    historyEventsCache.splice(0,historyEventsCache.length,...records);
+    localStorage.setItem("jbs_history_events",JSON.stringify(historyEventsCache));
+  }
+  renderAllOperationalViews();
+  renderHistory();
+}
+function startOperationalSubscriptions(){
+  // Reinicia somente os listeners. Não altera o estado de carga dos dados.
+  clearOperationalSubscriptions();
+  ["equipamentos","tipos","motivos","solicitacoes","historico"].forEach(collectionName=>{
+    const unsubscribe=window.firebaseOperationalApi.subscribeCollection(
+      collectionName,
+      records=>applyRemoteCollection(collectionName,records),
+      error=>{
+        console.error("Erro na sincronização em tempo real de "+collectionName+":",error);
+        const feedback=document.getElementById("access-feedback");
+        if(feedback)feedback.textContent="Conexão em tempo real interrompida. Confira sua internet e as regras do Firestore.";
+      }
+    );
+    operationalSubscriptions.push(unsubscribe);
+  });
+}
+const saveData = async (key) => {
+  localStorage.setItem("jbs_param_" + key, JSON.stringify(parameterData[key]));
+  if (operationalDataLoaded && window.firebaseOperationalApi) {
+    try {
+      await window.firebaseOperationalApi.saveCollection(firestoreCollectionByKey[key], parameterData[key]);
+    } catch (error) {
+      console.error("Erro ao salvar " + key + " no Firestore:", error);
+      alert("Não foi possível sincronizar " + labels[key] + " com o Firebase. A alteração não foi confirmada. Verifique sua conexão e permissões.");
+      throw error;
+    }
+  } else if (!operationalDataLoaded) {
+    throw new Error("Os dados compartilhados ainda não terminaram de carregar. Tente novamente.");
+  }
+};
+const renderAllOperationalViews = () => {
+  renderParameters();
+  renderFleet();
+  renderMaintenanceRequests();
+  renderAnalysisRequests();
+  renderHistory();
+};
+async function loadOperationalDataFromFirestore(){
+  const feedback=document.getElementById("access-feedback");
+  try{
+    if(!window.firebaseOperationalApi) throw new Error("Integração com Firestore indisponível.");
+    for(const key of ["types","vehicles","reasons"]){
+      const collectionName=firestoreCollectionByKey[key];
+      const remote=await window.firebaseOperationalApi.loadCollection(collectionName);
+      if(remote.length){
+        parameterData[key].splice(0,parameterData[key].length,...remote);
+      }else{
+        // Primeira carga: aproveita os cadastros existentes neste navegador.
+        await window.firebaseOperationalApi.saveCollection(collectionName,parameterData[key]);
+      }
+      localStorage.setItem("jbs_param_"+key,JSON.stringify(parameterData[key]));
+    }
+    const remoteRequests=await window.firebaseOperationalApi.loadCollection("solicitacoes");
+    if(remoteRequests.length){
+      maintenanceRequestsCache.splice(0,maintenanceRequestsCache.length,...remoteRequests);
+    }else{
+      await window.firebaseOperationalApi.saveCollection("solicitacoes",maintenanceRequestsCache);
+    }
+    localStorage.setItem("jbs_maintenance_requests",JSON.stringify(maintenanceRequestsCache));
+    const remoteHistory=await window.firebaseOperationalApi.loadCollection("historico");
+    if(remoteHistory.length){
+      historyEventsCache.splice(0,historyEventsCache.length,...remoteHistory);
+    }else if(historyEventsCache.length){
+      // Migra eventos locais antigos usando o próprio cache como origem.
+      await window.firebaseOperationalApi.addHistoryEvents(historyEventsCache);
+    }
+    localStorage.setItem("jbs_history_events",JSON.stringify(historyEventsCache));
+    operationalDataLoaded=true;
+    await updateScheduledMaintenance();
+    renderAllOperationalViews();
+    startOperationalSubscriptions();
+    if(feedback) feedback.textContent="Dados carregados e sincronização em tempo real ativa.";
+
+  }catch(error){
+    operationalDataLoaded=false;
+    console.error("Erro ao carregar dados operacionais:",error);
+    if(feedback) feedback.textContent="Falha ao carregar os dados operacionais do Firestore. Confira as regras publicadas e tente novamente.";
+    alert("Não foi possível carregar os dados compartilhados do Firebase. O painel não sincronizou os cadastros. Confira as regras do Firestore.");
+  }
+}
+document.addEventListener("firebase-profile-ready",loadOperationalDataFromFirestore);
+const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const id = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+
+// Garante os cadastros iniciais quando o banco ainda estiver vazio; os dados remotos prevalecem após o login.
+const defaultTypes = ["Caminhão", "Reach Stacker", "Bomb Cart", "Guindaste"];
+defaultTypes.forEach(name => {
+  if (!parameterData.types.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+    parameterData.types.push({id:id(), name, description:""});
+  }
+});
+const defaultVehicles = [
+  ...Array.from({length:25}, (_,i) => ({prefix:`CAM-${String(i+1).padStart(2,"0")}`, type:"Caminhão"})),
+  ...Array.from({length:12}, (_,i) => ({prefix:`RS-${String(i+1).padStart(2,"0")}`, type:"Reach Stacker"})),
+  ...Array.from({length:30}, (_,i) => ({prefix:`BBC-${String(i+1).padStart(2,"0")}`, type:"Bomb Cart"})),
+  ...["STS-01","STS-02","MHC-03","MHC-05","MHC-06"].map(prefix => ({prefix, type:"Guindaste"}))
+];
+defaultVehicles.forEach(vehicle => {
+  if (!parameterData.vehicles.some(item => item.prefix.toLowerCase() === vehicle.prefix.toLowerCase())) {
+    parameterData.vehicles.push({id:id(), ...vehicle, description:""});
+  }
+});
+parameterData.vehicles.forEach(vehicle => { if (!vehicle.status) vehicle.status = "available"; });
+// Os cadastros padrão ficam apenas no cache local neste momento.
+// A carga autenticada do Firestore decide se precisa inicializar as coleções.
+
+// Filtros independentes por coluna; os contadores sempre mostram a frota completa.
+const fleetFilters = {};
+function dashboardVehicleSvg(typeName){
+  const name=String(typeName||"").toLowerCase();
+  const common='fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  if(name.includes("caminh")){
+    return `<svg viewBox="0 0 100 64" role="img" aria-label="Caminhão"><g ${common}><path d="M7 17h52v29H7z"/><path d="M59 27h17l15 14v5H59z"/><path d="M66 29v12h18"/><path d="M13 23h39v18H13z" fill="currentColor" opacity=".13"/><path d="M17 46a7 7 0 1 0 14 0m31 0a7 7 0 1 0 14 0m8 0a5 5 0 1 0 10 0"/></g></svg>`;
+  }
+  if(name.includes("reach")){
+    return `<svg viewBox="0 0 100 64" role="img" aria-label="Reach Stacker para contêiner"><g ${common}><path d="M8 43h65l10 7H13z"/><path d="M19 43l7-17h21l8 17"/><path d="M27 26l-3-8h18l6 8"/><path d="M49 28L72 7l4 3-18 25"/><path d="M70 8h23v12H70z" fill="currentColor" opacity=".16"/><path d="M70 8v12m5-12v12m5-12v12m5-12v12m5-12v12"/><path d="M16 50a6 6 0 1 0 12 0m37 0a6 6 0 1 0 12 0"/></g></svg>`;
+  }
+  if(name.includes("bomb")){
+    return `<svg viewBox="0 0 100 64" role="img" aria-label="Carreta porta-contêiner"><g ${common}><path d="M7 25h57v20H7z"/><path d="M64 35h15l12 10H64z"/><path d="M13 25V12h48v13"/><path d="M13 12h48v13H13z" fill="currentColor" opacity=".16"/><path d="M20 12v13m8-13v13m8-13v13m8-13v13m8-13v13"/><path d="M17 46a6 6 0 1 0 12 0m43 0a6 6 0 1 0 12 0m8 0a5 5 0 1 0 10 0"/></g></svg>`;
+  }
+  if(name.includes("guind")||name.includes("crane")){
+    return `<svg viewBox="0 0 100 64" role="img" aria-label="Guindaste"><g ${common}><path d="M15 49h70M27 49V15h11v34M32 15h49M38 20l35 25M78 15v18m-5 0h10m-5 0v8"/><path d="M18 15h14l-5-7h-5z" fill="currentColor" opacity=".16"/><path d="M22 49a5 5 0 1 0 10 0m38 0a5 5 0 1 0 10 0"/></g></svg>`;
+  }
+  return `<svg viewBox="0 0 100 64" role="img" aria-label="Equipamento"><g ${common}><rect x="12" y="20" width="76" height="25" rx="3"/><circle cx="28" cy="49" r="6"/><circle cx="72" cy="49" r="6"/></g></svg>`;
+}
+function renderDashboard(){
+  const target=document.getElementById("dashboard-types");
+  if(!target)return;
+  const statuses=[
+    {key:"available",label:"Disponíveis"},
+    {key:"request",label:"Em solicitação"},
+    {key:"scheduled",label:"Agendados"},
+    {key:"maintenance",label:"Em manutenção"}
+  ];
+  if(!parameterData.types.length){
+    target.innerHTML='<div class="dashboard-empty">Nenhum tipo de veículo cadastrado em Parâmetros.</div>';
+    return;
+  }
+  target.innerHTML=parameterData.types.map(type=>{
+    const vehicles=parameterData.vehicles.filter(vehicle=>vehicle.type===type.name)
+      .sort((a,b)=>a.prefix.localeCompare(b.prefix,"pt-BR",{numeric:true,sensitivity:"base"}));
+    const rows=statuses.map(status=>{
+      const count=vehicles.filter(vehicle=>(vehicle.status||"available")===status.key).length;
+      return `<div class="dashboard-status-chip ${status.key}" title="${status.label}"><i class="dashboard-status-dot ${status.key}"></i><span>${status.label}</span><strong>${count}</strong></div>`;
+    }).join("");
+    const items=vehicles.length?vehicles.map(vehicle=>{
+      const status=vehicle.status||"available";
+      const statusLabel=statuses.find(item=>item.key===status)?.label||"Disponível";
+      return `<div class="dashboard-vehicle-item ${status}" title="${safe(vehicle.prefix)}: ${statusLabel}">${dashboardVehicleSvg(type.name)}<strong>${safe(vehicle.prefix)}</strong></div>`;
+    }).join(""):'<div class="dashboard-vehicle-empty">Nenhum equipamento cadastrado.</div>';
+    return `<article class="dashboard-type-card"><div class="dashboard-type-head"><div class="dashboard-type-title"><span class="dashboard-type-icon" aria-hidden="true">${dashboardVehicleSvg(type.name)}</span><h3>${safe(type.name)}</h3></div><div class="dashboard-status-summary">${rows}</div></div><div class="dashboard-vehicle-grid">${items}</div></article>`;
+  }).join("");
+}
+
+function renderFleet() {
+  const allVehicles = parameterData.vehicles;
+  document.getElementById("total-available").textContent = allVehicles.filter(v => (v.status || "available") === "available").length;
+  document.getElementById("total-request").textContent = allVehicles.filter(v => (v.status || "available") === "request").length;
+  document.getElementById("total-maintenance").textContent = allVehicles.filter(v => (v.status || "available") === "maintenance").length;
+  document.getElementById("total-scheduled").textContent = allVehicles.filter(v => v.status === "scheduled").length;
+  const statusInfo = {
+    available:{label:"Disponível",dot:"green"},
+    request:{label:"Em solicitação",dot:"yellow"},
+    maintenance:{label:"Em manutenção",dot:"red"},
+    scheduled:{label:"Agendado",dot:"blue"}
+  };
+  document.querySelectorAll("[data-fleet-type]").forEach(column => {
+    const typeName=column.dataset.fleetType;
+    const list=column.querySelector(".fleet-vehicles");
+    const vehicles=parameterData.vehicles.filter(v=>v.type===typeName)
+      .sort((a,b)=>a.prefix.localeCompare(b.prefix,"pt-BR",{numeric:true,sensitivity:"base"}));
+    Object.keys(statusInfo).forEach(status=>{
+      column.querySelector(`[data-count="${status}"]`).textContent=
+        vehicles.filter(v=>(v.status||"available")===status).length;
+    });
+    const selected=fleetFilters[typeName]||"all";
+    const clearButton=column.querySelector(".fleet-clear");
+    if(clearButton) clearButton.hidden=(selected==="all");
+    column.querySelectorAll(".fleet-filter").forEach(button=>{
+      const active=button.dataset.statusFilter===selected;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+    const visible=selected==="all"?vehicles:vehicles.filter(v=>(v.status||"available")===selected);
+    list.innerHTML=visible.length?visible.map(v=>{
+      const currentStatus=v.status||"available";
+      const status=statusInfo[currentStatus]||statusInfo.available;
+      const relatedRequests=readMaintenanceRequests().filter(r=>(r.vehicleIds||[]).includes(v.id));
+      const latestRequest=relatedRequests.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0))[0];
+      let caption="Disponível";
+      let captionClass="status-available";
+      if(currentStatus==="scheduled"){
+        captionClass="status-scheduled";
+        caption=latestRequest?`Agendado para ${formatDateTime(latestRequest.startDate)}`:"Agendado";
+      }else if(currentStatus==="request"){
+        captionClass="status-pending";
+        caption="Solicitação pendente";
+      }else if(currentStatus==="maintenance"){
+        captionClass="status-maintenance";
+        caption=latestRequest?`Em manutenção até: ${formatDateTime(latestRequest.endDate)}`:"Em manutenção";
+      }
+      return `<div class="vehicle"><div class="vehicle-info"><span class="vehicle-name">${safe(v.prefix)}</span><span class="vehicle-status-caption ${captionClass}">${safe(caption)}</span></div><i class="dot ${status.dot}" title="${status.label}"></i></div>`;
+    }).join(""):'<div class="param-empty">Nenhum veículo nesta condição.</div>';
+  });
+  renderDashboard();
+}
+document.querySelectorAll("[data-fleet-type] .fleet-filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const type=button.closest("[data-fleet-type]").dataset.fleetType;
+    const next=button.dataset.statusFilter;
+    fleetFilters[type]=fleetFilters[type]===next?"all":next;
+    renderFleet();
+  });
+});
+document.querySelectorAll("[data-fleet-type] .fleet-clear").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const type=button.closest("[data-fleet-type]").dataset.fleetType;
+    fleetFilters[type]="all";
+    renderFleet();
+  });
+});
+
+// Fluxo de criação de solicitações de manutenção.
+const requestModal=document.getElementById("request-modal");
+const requestTypeSelect=document.getElementById("request-vehicle-type");
+const availableVehicleList=document.getElementById("available-vehicle-list");
+const selectedVehicleList=document.getElementById("selected-vehicle-list");
+const requestReasonSelect=document.getElementById("request-reason");
+let selectedRequestVehicles=[];
+
+function openRequestModal(){
+  selectedRequestVehicles=[];
+  document.getElementById("new-request-form").reset();
+  requestTypeSelect.innerHTML='<option value="">Selecione o tipo de veículo</option>'+parameterData.types.map(t=>`<option value="${safe(t.name)}">${safe(t.name)}</option>`).join("");
+  requestReasonSelect.innerHTML='<option value="">Selecione o motivo</option>'+parameterData.reasons.filter(r=>(r.type||"Solicitação")==="Solicitação").map(r=>`<option value="${safe(r.id)}">${safe(r.name)}</option>`).join("");
+  availableVehicleList.innerHTML='<p class="request-placeholder">Selecione primeiro o tipo de veículo.</p>';
+  renderSelectedRequestVehicles();
+  requestModal.hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeRequestModal(){
+  requestModal.hidden=true;
+  document.body.style.overflow="";
+}
+function renderAvailableRequestVehicles(){
+  const type=requestTypeSelect.value;
+  if(!type){
+    availableVehicleList.innerHTML='<p class="request-placeholder">Selecione primeiro o tipo de veículo.</p>';
+    document.getElementById("available-vehicle-count").textContent="0";
+    return;
+  }
+  const vehicles=parameterData.vehicles.filter(v=>v.type===type&&(v.status||"available")==="available")
+    .sort((a,b)=>a.prefix.localeCompare(b.prefix,"pt-BR",{numeric:true,sensitivity:"base"}));
+  document.getElementById("available-vehicle-count").textContent=vehicles.length;
+  availableVehicleList.innerHTML=vehicles.length?vehicles.map(v=>{
+    const checked=selectedRequestVehicles.includes(v.id)?"checked":"";
+    return `<label class="request-vehicle-option"><input type="checkbox" data-select-request-vehicle="${safe(v.id)}" ${checked}><span>${safe(v.prefix)}</span></label>`;
+  }).join(""):'<p class="request-placeholder">Não há veículos liberados deste tipo.</p>';
+}
+function renderSelectedRequestVehicles(){
+  const records=selectedRequestVehicles.map(id=>parameterData.vehicles.find(v=>v.id===id)).filter(Boolean);
+  document.getElementById("selected-vehicle-count").textContent=records.length;
+  selectedVehicleList.innerHTML=records.length?records.map(v=>`<div class="request-selected-item"><strong>${safe(v.prefix)}</strong><button type="button" class="remove-selected" data-remove-request-vehicle="${safe(v.id)}" aria-label="Remover ${safe(v.prefix)}">×</button></div>`).join(""):'<p class="request-placeholder">Nenhum veículo selecionado.</p>';
+}
+document.getElementById("open-request-modal").addEventListener("click",openRequestModal);
+document.getElementById("close-request-modal").addEventListener("click",closeRequestModal);
+// Limita o ano dos campos de data/hora a exatamente quatro dígitos.
+function limitRequestDateYear(input){
+  const value=input.value;
+  if(!value)return;
+  const match=value.match(/^(\d+)(-\d{2}-\d{2}T.*)$/);
+  if(match && match[1].length>4){
+    input.value=match[1].slice(0,4)+match[2];
+  }
+}
+["request-start","request-end"].forEach(id=>{
+  const input=document.getElementById(id);
+  input.addEventListener("input",()=>limitRequestDateYear(input));
+  input.addEventListener("change",()=>limitRequestDateYear(input));
+  input.addEventListener("blur",()=>limitRequestDateYear(input));
+});
+document.getElementById("cancel-request").addEventListener("click",closeRequestModal);
+requestModal.addEventListener("click",event=>{if(event.target===requestModal)closeRequestModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!requestModal.hidden)closeRequestModal();});
+requestTypeSelect.addEventListener("change",()=>{
+  selectedRequestVehicles=[];
+  renderAvailableRequestVehicles();
+  renderSelectedRequestVehicles();
+});
+availableVehicleList.addEventListener("change",event=>{
+  const checkbox=event.target.closest("[data-select-request-vehicle]");
+  if(!checkbox)return;
+  const id=checkbox.dataset.selectRequestVehicle;
+  if(checkbox.checked){if(!selectedRequestVehicles.includes(id))selectedRequestVehicles.push(id);}
+  else selectedRequestVehicles=selectedRequestVehicles.filter(item=>item!==id);
+  renderSelectedRequestVehicles();
+});
+selectedVehicleList.addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove-request-vehicle]");
+  if(!button)return;
+  selectedRequestVehicles=selectedRequestVehicles.filter(id=>id!==button.dataset.removeRequestVehicle);
+  renderAvailableRequestVehicles();
+  renderSelectedRequestVehicles();
+});
+function currentOperatorName(){
+  const profile=window.currentUserProfile||{};
+  const user=window.currentFirebaseUser||{};
+  return profile.nome||profile.nomeCompleto||profile.name||profile.displayName||profile.usuario||user.displayName||"Colaborador";
+}
+function currentOperatorUid(){
+  return window.currentFirebaseUser?.uid||"";
+}
+document.getElementById("new-request-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!selectedRequestVehicles.length){alert("Selecione pelo menos um veículo liberado.");return;}
+  const reason=parameterData.reasons.find(r=>r.id===requestReasonSelect.value&&((r.type||"Solicitação")==="Solicitação"));
+  if(!reason){alert("Cadastre ou selecione um motivo do tipo Solicitação em Parâmetros.");return;}
+  const observation=document.getElementById("request-observation").value.trim();
+  const startDate=document.getElementById("request-start").value;
+  const endDate=document.getElementById("request-end").value;
+  if(!startDate||!endDate){alert("Informe a data e hora de início e de fim.");return;}
+  if(!/^\d{4}-\d{2}-\d{2}T/.test(startDate)||!/^\d{4}-\d{2}-\d{2}T/.test(endDate)){
+    alert("Informe o ano com exatamente quatro dígitos nas datas de início e fim.");
+    return;
+  }
+  if(new Date(endDate)<=new Date(startDate)){alert("A data e hora de fim deve ser posterior ao início.");return;}
+  const now=new Date();
+  // Usa a mesma lista em memória que alimenta Manutenção e Análise da Operação.
+  const requests=readMaintenanceRequests();
+  const newRequests=selectedRequestVehicles.map(vehicleId=>{
+    const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+    if(!vehicle)return null;
+    return {
+      id:id(),
+      vehicleIds:[vehicleId],
+      vehiclePrefixes:[vehicle.prefix],
+      vehicleTypes:vehicle.type?[vehicle.type]:[],
+      reasonId:reason.id,
+      reasonName:reason.name,
+      observation,
+      startDate,
+      endDate,
+      createdAt:now.toISOString(),
+      requestedBy:currentOperatorName(),
+      requestedByUid:currentOperatorUid(),
+      status:"pending"
+    };
+  }).filter(Boolean);
+  requests.unshift(...newRequests);
+  try{
+    await saveMaintenanceRequests(requests);
+  }catch(error){
+    alert("Não foi possível registrar a solicitação no banco de dados. Verifique a conexão e tente novamente.");
+    return;
+  }
+  newRequests.forEach(request=>{
+    const vehicle=parameterData.vehicles.find(v=>v.id===request.vehicleIds[0]);
+    if(vehicle)vehicle.status="request";
+  });
+  try {
+    await saveData("vehicles");
+    for(const request of newRequests){
+      await recordRequestHistory(request,"Solicitação criada","Disponível","Em solicitação",request.requestedBy,request.requestedByUid,`Solicitação aberta: ${request.reasonName||"Motivo não informado"}`);
+    }
+  } catch (error) {
+    alert("A solicitação foi registrada, mas não foi possível atualizar o status do equipamento ou registrar o histórico no Firebase. Confira a conexão e tente novamente.");
+    return;
+  }
+  renderParameters();
+  renderMaintenanceRequests();
+  renderAnalysisRequests();
+  renderAvailableRequestVehicles();
+  closeRequestModal();
+  alert(newRequests.length===1
+    ?"Solicitação registrada. O veículo selecionado agora está com status Em solicitação."
+    :`${newRequests.length} solicitações registradas, uma para cada veículo. Todos agora estão com status Em solicitação.`);
+});
+
+
+const maintenanceRequestsCache = (() => {
+  try{return JSON.parse(localStorage.getItem("jbs_maintenance_requests")||"[]");}
+  catch{return [];}
+})();
+const historyEventsCache = (() => {
+  try{return JSON.parse(localStorage.getItem("jbs_history_events")||"[]");}
+  catch{return [];}
+})();
+function readHistoryEvents(){return historyEventsCache;}
+function historyStatusLabel(status){
+  return ({available:"Disponível",request:"Em solicitação",scheduled:"Agendado",maintenance:"Em manutenção",pending:"Pendente",approved:"Aprovado",rejected:"Reprovado",cancelled:"Cancelado",completed:"Concluído"})[status]||status||"Não informado";
+}
+function makeHistoryEvents(request,action,fromStatus,toStatus,userName,userUid,details){
+  const now=new Date().toISOString();
+  const ids=request.vehicleIds||[];
+  return ids.map((vehicleId,index)=>{
+    const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+    const prefix=(request.vehiclePrefixes||[])[index]||vehicle?.prefix||"Veículo não identificado";
+    return {
+      id:id(),timestamp:now,action,requestId:request.id,vehicleId,vehiclePrefix:prefix,
+      vehicleType:vehicle?.type||(request.vehicleTypes||[])[index]||"Não informado",
+      fromStatus:historyStatusLabel(fromStatus),toStatus:historyStatusLabel(toStatus),
+      user:userName||"Não informado",userUid:userUid||"",details:details||""
+    };
+  });
+}
+async function appendHistoryEvents(events){
+  if(!events?.length)return;
+  if(!operationalDataLoaded||!window.firebaseOperationalApi)throw new Error("Histórico indisponível: dados compartilhados ainda não carregaram.");
+  // O histórico é append-only: grava somente os novos eventos, sem regravar
+  // nem tentar excluir documentos já existentes na coleção.
+  await window.firebaseOperationalApi.addHistoryEvents(events);
+  historyEventsCache.unshift(...events);
+  localStorage.setItem("jbs_history_events",JSON.stringify(historyEventsCache));
+  renderHistory();
+}
+function recordRequestHistory(request,action,fromStatus,toStatus,userName,userUid,details){
+  return appendHistoryEvents(makeHistoryEvents(request,action,fromStatus,toStatus,userName,userUid,details));
+}
+function renderHistory(){
+  const body=document.getElementById("history-table-body");
+  if(!body)return;
+  const events=readHistoryEvents();
+  const vehicleSelect=document.getElementById("history-filter-vehicle");
+  const typeSelect=document.getElementById("history-filter-type");
+  const userSelect=document.getElementById("history-filter-user");
+  const preserve=[vehicleSelect.value,typeSelect.value,userSelect.value];
+  const fill=(select,values,firstLabel)=>{
+    const current=select.value;
+    select.innerHTML=`<option value="">${firstLabel}</option>`+[...new Set(values.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"pt-BR")).map(v=>`<option value="${safe(v)}">${safe(v)}</option>`).join("");
+    if([...select.options].some(o=>o.value===current))select.value=current;
+  };
+  fill(vehicleSelect,events.map(e=>e.vehiclePrefix),"Todos os veículos");
+  fill(typeSelect,events.map(e=>e.vehicleType),"Todos os tipos");
+  fill(userSelect,events.map(e=>e.user),"Todos os usuários");
+  const vehicle=vehicleSelect.value,type=typeSelect.value,user=userSelect.value;
+  const start=document.getElementById("history-filter-start").value;
+  const end=document.getElementById("history-filter-end").value;
+  const startTime=start?new Date(start+"T00:00:00").getTime():-Infinity;
+  const endTime=end?new Date(end+"T23:59:59.999").getTime():Infinity;
+  const filtered=events.filter(e=>{
+    const time=new Date(e.timestamp).getTime();
+    return (!vehicle||e.vehiclePrefix===vehicle)&&(!type||e.vehicleType===type)&&(!user||e.user===user)&&time>=startTime&&time<=endTime;
+  }).sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  body.innerHTML=filtered.length?filtered.map(e=>`<tr>
+    <td>${formatDateTime(e.timestamp)}</td><td><span class="history-event">${safe(e.action)}</span></td>
+    <td>${safe(e.vehiclePrefix)}</td><td>${safe(e.vehicleType)}</td><td>${safe(e.user)}</td>
+    <td><div class="history-detail">${safe(e.details||"")}${e.fromStatus||e.toStatus?`<br><b>Status:</b> ${safe(e.fromStatus||"Não informado")} → ${safe(e.toStatus||"Não informado")}`:""}</div></td>
+  </tr>`).join(""):'<tr><td colspan="6" class="history-empty">Nenhum evento encontrado para os filtros selecionados.</td></tr>';
+  document.getElementById("history-total").textContent=`${filtered.length} ${filtered.length===1?"evento":"eventos"}`;
+}
+["history-filter-vehicle","history-filter-start","history-filter-end","history-filter-type","history-filter-user"].forEach(id=>{
+  document.getElementById(id)?.addEventListener("change",renderHistory);
+});
+document.getElementById("history-clear-filters")?.addEventListener("click",()=>{
+  ["history-filter-vehicle","history-filter-start","history-filter-end","history-filter-type","history-filter-user"].forEach(id=>{document.getElementById(id).value="";});
+  renderHistory();
+});
+function readMaintenanceRequests(){
+  return maintenanceRequestsCache;
+}
+async function saveMaintenanceRequests(requests){
+  if(!operationalDataLoaded || !window.firebaseOperationalApi){
+    throw new Error("Os dados compartilhados ainda não terminaram de carregar. A solicitação não foi gravada.");
+  }
+  maintenanceRequestsCache.splice(0,maintenanceRequestsCache.length,...requests);
+  localStorage.setItem("jbs_maintenance_requests",JSON.stringify(maintenanceRequestsCache));
+  try{
+    await window.firebaseOperationalApi.saveCollection("solicitacoes",maintenanceRequestsCache);
+  }catch(error){
+    console.error("Erro ao salvar solicitações no Firestore:",error);
+    alert("Não foi possível sincronizar as solicitações com o Firebase. Verifique sua conexão e permissões.");
+    throw error;
+  }
+}
+function formatDateTime(value){
+  if(!value)return "Não informado";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return safe(value);
+  return date.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+async function updateScheduledMaintenance(){
+  if(!operationalDataLoaded || !window.firebaseOperationalApi) return false;
+  const requests=readMaintenanceRequests();
+  const now=Date.now();
+  let changed=false;
+  requests.forEach(request=>{
+    if(request.status!=="approved"||!request.startDate)return;
+    const startTime=new Date(request.startDate).getTime();
+    if(!Number.isFinite(startTime)||startTime>=now)return;
+    request.status="maintenance";
+    request.maintenanceStartedAt=new Date().toISOString();
+    (request.vehicleIds||[]).forEach(vehicleId=>{
+      const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+      if(vehicle&&(vehicle.status==="scheduled"||vehicle.status==="request")){
+        vehicle.status="maintenance";
+      }
+    });
+    request._historyAutoStart=true;
+    changed=true;
+  });
+  if(changed){
+    await saveMaintenanceRequests(requests);
+    await saveData("vehicles");
+    for(const request of requests.filter(r=>r._historyAutoStart)){
+      delete request._historyAutoStart;
+      await recordRequestHistory(request,"Início automático da manutenção","Agendado","Em manutenção","Sistema automático","", "A manutenção foi iniciada automaticamente no horário programado.");
+    }
+    await saveMaintenanceRequests(requests);
+    renderFleet();
+  }
+  return changed;
+}
+function formatDuration(totalMilliseconds){
+  const totalMinutes=Math.max(0,Math.floor(totalMilliseconds/60000));
+  const days=Math.floor(totalMinutes/1440);
+  const hours=Math.floor((totalMinutes%1440)/60);
+  const minutes=totalMinutes%60;
+  const hhmm=`${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}`;
+  return days>0?`${days}d ${hhmm}`:hhmm;
+}
+function maintenanceTimeDisplay(request){
+  const now=Date.now();
+  const start=new Date(request.startDate).getTime();
+  const end=new Date(request.endDate).getTime();
+  if(!Number.isFinite(start)||!Number.isFinite(end))return "";
+  const total=Math.max(1,end-start);
+  const remaining=end-now;
+  const elapsedPercent=Math.max(0,Math.min(100,((now-start)/total)*100));
+  const overdue=remaining<=0;
+  return `<div class="maintenance-timer ${overdue?"overdue-timer":""}" data-timer-start="${start}" data-timer-end="${end}">
+    <div class="timer-label"><strong class="timer-main-label">${overdue?`⚠ Atrasado há ${formatDuration(Math.abs(remaining))}`:`Tempo restante: ${formatDuration(remaining)}`}</strong><span class="timer-percent-label">${overdue?"Previsão ultrapassada":`${Math.round(elapsedPercent)}% do período programado`}</span></div>
+    <div class="timer-track"><div class="timer-fill ${overdue?"overdue-fill":""}" style="width:${overdue?100:elapsedPercent}%"></div></div>
+  </div>`;
+}
+function updateMaintenanceTimerDisplays(){
+  const now=Date.now();
+  document.querySelectorAll(".maintenance-timer[data-timer-start][data-timer-end]").forEach(timer=>{
+    const start=Number(timer.dataset.timerStart);
+    const end=Number(timer.dataset.timerEnd);
+    if(!Number.isFinite(start)||!Number.isFinite(end))return;
+    const total=Math.max(1,end-start);
+    const remaining=end-now;
+    const overdue=remaining<=0;
+    const percent=overdue?100:Math.max(0,Math.min(100,((now-start)/total)*100));
+    const fill=timer.querySelector(".timer-fill");
+    const main=timer.querySelector(".timer-main-label");
+    const sub=timer.querySelector(".timer-percent-label");
+    if(fill)fill.style.width=`${percent}%`;
+    timer.classList.toggle("overdue-timer",overdue);
+    if(fill)fill.classList.toggle("overdue-fill",overdue);
+    if(main)main.textContent=overdue?`⚠ Atrasado há ${formatDuration(Math.abs(remaining))}`:`Tempo restante: ${formatDuration(remaining)}`;
+    if(sub)sub.textContent=overdue?"Previsão ultrapassada":`${Math.round(percent)}% do período programado`;
+  });
+}
+function renderMaintenanceRequests(){
+  const requests=readMaintenanceRequests();
+  const pending=requests.filter(r=>(r.status||"pending")==="pending");
+  const approved=requests.filter(r=>r.status==="approved");
+  const inMaintenance=requests.filter(r=>r.status==="maintenance");
+  const rejectedCutoff=Date.now()-48*60*60*1000;
+  const rejected=requests.filter(r=>r.status==="rejected"&&new Date(r.reviewedAt||r.scheduledAt||r.createdAt||0).getTime()>=rejectedCutoff);
+  document.getElementById("pending-count").textContent=pending.length;
+  document.getElementById("approved-count").textContent=approved.length;
+  document.getElementById("in-maintenance-count").textContent=inMaintenance.length;
+  document.getElementById("rejected-count").textContent=rejected.length;
+  const card=(r,mode)=>`
+    <article class="request-card">
+      <h3>${(r.vehiclePrefixes||[]).map(safe).join(", ")||"Veículo não identificado"}</h3>
+      <p>${safe(r.reasonName||"Motivo não informado")}</p>
+      <p class="request-meta"><b>Solicitada por:</b> ${safe(r.requestedBy||"Não registrado")}<br>${mode!=="pending"?`<b>Aprovada por:</b> ${safe(r.approvedBy||"Não registrado")}<br>`:""}<b>Início:</b> ${formatDateTime(r.startDate)}<br><b>Fim:</b> ${formatDateTime(r.endDate)}<br><b>Solicitada em:</b> ${formatDateTime(r.createdAt)}</p>
+      ${r.observation?`<div class="request-note"><b>Observação da solicitação:</b> ${safe(r.observation)}</div>`:""}
+      ${mode==="pending"?`<span class="request-status">Pendente de análise da Operação</span><div class="actions"><button class="outline danger" data-request-action="cancel" data-request-id="${safe(r.id)}">Cancelar solicitação</button></div>`:""}
+      ${mode==="approved"?`<span class="request-status blue-status">Agendado</span><div class="actions release-actions"><button class="outline danger" data-request-action="cancel" data-request-id="${safe(r.id)}">Cancelar agendamento</button><button class="primary start-maintenance-button" data-request-action="start" data-request-id="${safe(r.id)}">Iniciar Manutenção</button></div>`:""}
+      ${mode==="maintenance"?`<span class="request-status maintenance-status">Em manutenção</span><p class="request-meta"><b>Início:</b> ${formatDateTime(r.maintenanceStartedAt||r.startDate)}<br><b>Fim previsto:</b> ${formatDateTime(r.endDate)}</p>${maintenanceTimeDisplay(r)}<div class="actions release-actions"><button class="primary release-equipment-button" data-request-action="release" data-request-id="${safe(r.id)}">Liberar Equipamento</button></div>`:""}
+    </article>`;
+  document.getElementById("pending-requests").innerHTML=pending.length?pending.map(r=>card(r,"pending")).join(""):'<div class="request-empty">Nenhuma solicitação pendente.</div>';
+  document.getElementById("approved-requests").innerHTML=approved.length?approved.map(r=>card(r,"approved")).join(""):'<div class="request-empty">Nenhuma solicitação agendada.</div>';
+  document.getElementById("in-maintenance-requests").innerHTML=inMaintenance.length?inMaintenance.map(r=>card(r,"maintenance")).join(""):'<div class="request-empty">Nenhuma solicitação em manutenção.</div>';
+  document.getElementById("rejected-requests").innerHTML=rejected.length?rejected.map(r=>`
+    <div class="rejected-item">
+      <div class="reject-line"><span class="xmark">×</span><strong>${(r.vehiclePrefixes||[]).map(safe).join(", ")||"Veículo não identificado"}</strong><time>${formatDateTime(r.createdAt)}</time></div>
+      <div class="rejected-details"><b>Solicitada por:</b> ${safe(r.requestedBy||"Não registrado")}<br><b>Reprovada por:</b> ${safe(r.rejectedBy||"Não registrado")}<br><b>Motivo da solicitação:</b> ${safe(r.reasonName||"Não informado")}<br><b>Período:</b> ${formatDateTime(r.startDate)} até ${formatDateTime(r.endDate)}<br><b>Motivo da reprovação:</b> ${safe(r.reviewReasonName||"Não informado")}<br><b>Observação da reprovação:</b> ${safe(r.reviewObservation||"Não informada")}${r.observation?`<br><b>Observação da solicitação:</b> ${safe(r.observation)}`:""}</div>
+    </div>`).join(""):'<div class="request-empty">Nenhuma solicitação reprovada.</div>';
+}
+
+let requestBeingCancelled = null;
+const cancelModal = document.getElementById("cancel-request-modal");
+function openCancelModal(requestId){
+  requestBeingCancelled=requestId;
+  document.getElementById("cancel-request-form").reset();
+  cancelModal.hidden=false;
+  document.getElementById("cancel-request-reason").focus();
+}
+function closeCancelModal(){
+  cancelModal.hidden=true;
+  requestBeingCancelled=null;
+}
+document.querySelector(".maint-columns").addEventListener("click",async event=>{
+  const button=event.target.closest("[data-request-action]");
+  if(!button)return;
+  const request=readMaintenanceRequests().find(r=>r.id===button.dataset.requestId);
+  if(!request)return;
+  if(button.dataset.requestAction==="cancel"){
+    if(!["pending","approved"].includes(request.status||"pending"))return;
+    openCancelModal(request.id);
+    const scheduled=request.status==="approved";
+    document.getElementById("cancel-request-title").textContent=scheduled?"Cancelar agendamento":"Cancelar solicitação";
+    document.querySelector("#cancel-request-title + p").textContent=scheduled?"Informe a justificativa para cancelar o agendamento":"Informe o motivo do cancelamento";
+    document.getElementById("cancel-request-reason").placeholder=scheduled?"Descreva por que o agendamento será cancelado...":"Descreva o motivo do cancelamento...";
+    return;
+  }
+  if(button.dataset.requestAction==="start"){
+    if(request.status!=="approved")return;
+    const equipment=(request.vehiclePrefixes||[]).join(", ");
+    if(!confirm(`Deseja realmente iniciar a manutenção do(s) equipamento(s) ${equipment} agora, antes do horário programado?`))return;
+    const requests=readMaintenanceRequests();
+    const current=requests.find(r=>r.id===request.id);
+    if(!current||current.status!=="approved")return;
+    current.status="maintenance";
+    current.maintenanceStartedAt=new Date().toISOString();
+    (current.vehicleIds||[]).forEach(vehicleId=>{
+      const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+      if(vehicle&&(vehicle.status==="scheduled"||vehicle.status==="request")){
+        vehicle.status="maintenance";
+      }
+    });
+    button.disabled=true;
+    try {
+      await saveMaintenanceRequests(requests);
+      await saveData("vehicles");
+      await recordRequestHistory(current,"Início da manutenção","Agendado","Em manutenção",currentOperatorName(),currentOperatorUid(),"Manutenção iniciada manualmente.");
+    } catch (error) {
+      button.disabled=false;
+      alert("Não foi possível confirmar o início da manutenção ou registrar o histórico no Firebase. Confira a conexão e tente novamente.");
+      return;
+    }
+    renderParameters();
+    renderMaintenanceRequests();
+    alert("Manutenção iniciada. O(s) equipamento(s) agora está(ão) com status Em Manutenção.");
+    return;
+  }
+  if(button.dataset.requestAction==="release"){
+    if(request.status!=="maintenance")return;
+    const equipment=(request.vehiclePrefixes||[]).join(", ");
+    if(!confirm(`Confirma a liberação do(s) equipamento(s) ${equipment}?`))return;
+    const requests=readMaintenanceRequests();
+    const current=requests.find(r=>r.id===request.id);
+    if(!current||current.status!=="maintenance")return;
+    current.status="completed";
+    current.completedAt=new Date().toISOString();
+    (current.vehicleIds||[]).forEach(vehicleId=>{
+      const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+      if(vehicle&&vehicle.status==="maintenance")vehicle.status="available";
+    });
+    button.disabled=true;
+    try {
+      await saveMaintenanceRequests(requests);
+      await saveData("vehicles");
+      await recordRequestHistory(current,"Manutenção concluída","Em manutenção","Disponível",currentOperatorName(),currentOperatorUid(),"Equipamento liberado pela Manutenção.");
+    } catch (error) {
+      button.disabled=false;
+      alert("Não foi possível confirmar a liberação ou registrar o histórico no Firebase. Confira a conexão e tente novamente.");
+      return;
+    }
+    renderParameters();
+    renderMaintenanceRequests();
+    alert("Liberação concluída. Equipamento(s) atualizado(s) para Disponível.");
+  }
+});
+document.getElementById("close-cancel-modal").addEventListener("click",closeCancelModal);
+document.getElementById("back-cancel-modal").addEventListener("click",closeCancelModal);
+cancelModal.addEventListener("click",event=>{if(event.target===cancelModal)closeCancelModal();});
+document.getElementById("cancel-request-form").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const reason=document.getElementById("cancel-request-reason").value.trim();
+  if(!reason){alert("Informe o motivo do cancelamento.");return;}
+  const requests=readMaintenanceRequests();
+  const request=requests.find(r=>r.id===requestBeingCancelled);
+  if(!request||!["pending","approved"].includes(request.status||"pending")){
+    closeCancelModal();
+    renderMaintenanceRequests();
+    return;
+  }
+  const wasScheduled=request.status==="approved";
+  request.status="cancelled";
+  request.cancelReason=reason;
+  request.cancelledAt=new Date().toISOString();
+  request.cancellationType=wasScheduled?"Agendamento":"Solicitação";
+  (request.vehicleIds||[]).forEach(vehicleId=>{
+    const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+    if(vehicle&&((wasScheduled&&vehicle.status==="scheduled")||(!wasScheduled&&vehicle.status==="request"))){
+      vehicle.status="available";
+    }
+  });
+  const submitButton=event.submitter||document.querySelector("#cancel-request-form [type=submit]");
+  if(submitButton)submitButton.disabled=true;
+  try {
+    await saveMaintenanceRequests(requests);
+    await saveData("vehicles");
+    await recordRequestHistory(request,wasScheduled?"Agendamento cancelado":"Solicitação cancelada",wasScheduled?"Agendado":"Em solicitação","Disponível",currentOperatorName(),currentOperatorUid(),`Cancelamento: ${reason}`);
+  } catch (error) {
+    if(submitButton)submitButton.disabled=false;
+    alert("Não foi possível confirmar o cancelamento ou registrar o histórico no Firebase. Confira a conexão e tente novamente.");
+    return;
+  }
+  if(submitButton)submitButton.disabled=false;
+  closeCancelModal();
+  renderParameters();
+  renderMaintenanceRequests();
+  alert(request.cancellationType==="Agendamento"
+    ?"Agendamento cancelado. Os veículos voltaram a ficar disponíveis."
+    :"Solicitação cancelada. Os veículos voltaram a ficar disponíveis.");
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&!cancelModal.hidden)closeCancelModal();
+});
+
+
+// Análise das solicitações pela Operação.
+const analysisModal=document.getElementById("analysis-modal");
+const analysisTypeFilters=document.getElementById("analysis-type-filters");
+const analysisRequestList=document.getElementById("analysis-request-list");
+function openAnalysisModal(){
+  analysisTypeFilters.innerHTML=parameterData.types.map(t=>`<label class="analysis-type-option"><input type="checkbox" value="${safe(t.name)}"> ${safe(t.name)}</label>`).join("");
+  analysisTypeFilters.querySelectorAll("input").forEach(input=>input.addEventListener("change",renderAnalysisRequests));
+  renderAnalysisRequests();
+  analysisModal.hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeAnalysisModal(){
+  analysisModal.hidden=true;
+  document.body.style.overflow="";
+}
+function selectedAnalysisTypes(){
+  return [...analysisTypeFilters.querySelectorAll("input:checked")].map(i=>i.value);
+}
+function renderAnalysisRequests(){
+  const selected=selectedAnalysisTypes();
+  const pending=readMaintenanceRequests().filter(r=>(r.status||"pending")==="pending")
+    .filter(r=>{
+      const types=r.vehicleTypes||[...(new Set((r.vehicleIds||[]).map(vehicleId=>parameterData.vehicles.find(v=>v.id===vehicleId)?.type).filter(Boolean)))];
+      return !selected.length||types.some(type=>selected.includes(type));
+    })
+    .sort((a,b)=>new Date(a.createdAt)-new Date(b.createdAt));
+  if(!pending.length){
+    analysisRequestList.innerHTML='<div class="request-empty">Não há solicitações pendentes para os filtros selecionados.</div>';
+    return;
+  }
+  const reviewReasons=parameterData.reasons.filter(r=>(r.type||"Solicitação")==="Revisão");
+  analysisRequestList.innerHTML=pending.map(r=>`
+    <article class="analysis-card" data-analysis-card="${safe(r.id)}">
+      <div class="analysis-card-main">
+        <div class="analysis-card-title"><h3>${(r.vehiclePrefixes||[]).map(safe).join(", ")||"Veículo não identificado"}</h3><time>Solicitada em ${formatDateTime(r.createdAt)}</time></div>
+        <div class="analysis-details">
+          <span><b>Solicitada por:</b> ${safe(r.requestedBy||"Não registrado")}</span>
+          <span><b>Tipo:</b> ${safe((r.vehicleTypes||[...(new Set((r.vehicleIds||[]).map(vehicleId=>parameterData.vehicles.find(v=>v.id===vehicleId)?.type).filter(Boolean)))]).join(", ")||"Não informado")}</span>
+          <span><b>Justificativa:</b> ${safe(r.reasonName||"Não informado")}</span>
+          <span><b>Início:</b> ${formatDateTime(r.startDate)}</span>
+          <span><b>Fim:</b> ${formatDateTime(r.endDate)}</span>
+          <span><b>Veículos:</b> ${(r.vehiclePrefixes||[]).map(safe).join(", ")||"Não informado"}</span>
+        </div>
+        <div class="analysis-original-observation"><b>Observação da solicitação:</b> ${safe(r.observation||"Nenhuma observação informada")}</div>
+      </div>
+      <div class="analysis-decision">
+        <div class="decision-buttons" role="group" aria-label="Decisão da solicitação">
+          <button type="button" class="decision-button approve-button" data-decision="approve" aria-pressed="false">✓ Aprovar</button>
+          <button type="button" class="decision-button reject-button" data-decision="reject" aria-pressed="false">✕ Reprovar</button>
+        </div>
+        <div class="decision-state pending-choice">◷ Aguardando decisão</div>
+        <div class="review-fields" hidden>
+          <label>Motivo da reprovação
+            <select class="review-reason"><option value="">Selecione o motivo</option>${reviewReasons.map(reason=>`<option value="${safe(reason.id)}">${safe(reason.name)}</option>`).join("")}</select>
+          </label>
+          <label>Observação
+            <textarea class="review-observation" rows="2" placeholder="Informe uma observação sobre a reprovação"></textarea>
+          </label>
+        </div>
+      </div>
+    </article>`).join("");
+  analysisRequestList.querySelectorAll(".decision-button").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const card=button.closest(".analysis-card");
+      const choice=button.dataset.decision;
+      const currentlySelected=button.getAttribute("aria-pressed")==="true";
+      const selected=currentlySelected?"":choice;
+      card.querySelectorAll(".decision-button").forEach(option=>{
+        const active=option.dataset.decision===selected;
+        option.classList.toggle("selected",active);
+        option.setAttribute("aria-pressed",String(active));
+      });
+      const rejected=selected==="reject";
+      const approved=selected==="approve";
+      card.classList.toggle("is-rejected",rejected);
+      card.classList.toggle("is-approved",approved);
+      const state=card.querySelector(".decision-state");
+      state.textContent=rejected?"✕ Reprovada":approved?"✓ Aprovada":"◷ Aguardando decisão";
+      state.className="decision-state "+(rejected?"rejected-choice":approved?"approved-choice":"pending-choice");
+      card.querySelector(".review-fields").hidden=!rejected;
+    });
+  });
+}
+document.getElementById("open-analysis-modal").addEventListener("click",openAnalysisModal);
+document.getElementById("close-analysis-modal").addEventListener("click",closeAnalysisModal);
+document.getElementById("back-analysis").addEventListener("click",closeAnalysisModal);
+analysisModal.addEventListener("click",event=>{if(event.target===analysisModal)closeAnalysisModal();});
+document.getElementById("finalize-analysis").addEventListener("click",async event=>{
+  const cards=[...analysisRequestList.querySelectorAll(".analysis-card")];
+  if(!cards.length){alert("Não há solicitações para finalizar.");return;}
+  // Only explicitly selected decisions are processed. Unselected requests remain pending.
+  const selectedCards=cards.filter(card=>card.querySelector('.decision-button[aria-pressed="true"]'));
+  if(!selectedCards.length){
+    alert("Selecione Aprovar ou Reprovar em pelo menos uma solicitação.");
+    cards[0].querySelector(".decision-button").focus();
+    return;
+  }
+  const decisions=[];
+  for(const card of selectedCards){
+    const selectedButton=card.querySelector('.decision-button[aria-pressed="true"]');
+    const rejected=selectedButton.dataset.decision==="reject";
+    let reviewReason=null;
+    let reviewReasonName="";
+    let reviewObservation="";
+    if(rejected){
+      const select=card.querySelector(".review-reason");
+      reviewReason=select.value;
+      reviewReasonName=select.selectedOptions[0]?.textContent||"";
+      reviewObservation=card.querySelector(".review-observation").value.trim();
+      if(!reviewReason){alert("Selecione o motivo de reprovação para cada solicitação reprovada.");select.focus();return;}
+      if(!reviewObservation){alert("Informe a observação para cada solicitação reprovada.");card.querySelector(".review-observation").focus();return;}
+    }
+    decisions.push({id:card.dataset.analysisCard,rejected,reviewReason,reviewReasonName,reviewObservation});
+  }
+  const requests=readMaintenanceRequests();
+  let processed=0;
+  decisions.forEach(decision=>{
+    const request=requests.find(r=>r.id===decision.id);
+    if(!request||(request.status||"pending")!=="pending")return;
+    if(decision.rejected){
+      request.status="rejected";
+      request.reviewReasonId=decision.reviewReason;
+      request.reviewReasonName=decision.reviewReasonName;
+      request.reviewObservation=decision.reviewObservation;
+      request.reviewedAt=new Date().toISOString();
+      request.rejectedBy=currentOperatorName();
+      request.rejectedByUid=currentOperatorUid();
+      (request.vehicleIds||[]).forEach(vehicleId=>{
+        const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+        if(vehicle&&vehicle.status==="request")vehicle.status="available";
+      });
+    }else{
+      request.status="approved";
+      request.scheduledAt=new Date().toISOString();
+      request.approvedBy=currentOperatorName();
+      request.approvedByUid=currentOperatorUid();
+      (request.vehicleIds||[]).forEach(vehicleId=>{
+        const vehicle=parameterData.vehicles.find(v=>v.id===vehicleId);
+        if(vehicle&&vehicle.status==="request")vehicle.status="scheduled";
+      });
+    }
+    processed++;
+  });
+  if(!processed){
+    alert("Nenhuma solicitação selecionada continua pendente. Atualize a análise e tente novamente.");
+    renderAnalysisRequests();
+    return;
+  }
+  const finalizeButton=event.currentTarget;
+  finalizeButton.disabled=true;
+  const originalLabel=finalizeButton.textContent;
+  finalizeButton.textContent="Salvando...";
+  try {
+    await saveMaintenanceRequests(requests);
+    await saveData("vehicles");
+    for(const decision of decisions){
+      const request=requests.find(r=>r.id===decision.id);
+      if(!request)continue;
+      if(decision.rejected){
+        await recordRequestHistory(request,"Solicitação reprovada","Em solicitação","Disponível",request.rejectedBy,request.rejectedByUid,`Motivo: ${request.reviewReasonName||"Não informado"}. ${request.reviewObservation||""}`);
+      }else{
+        await recordRequestHistory(request,"Solicitação aprovada","Em solicitação","Agendado",request.approvedBy,request.approvedByUid,"Solicitação aprovada e equipamento agendado.");
+      }
+    }
+  } catch (error) {
+    finalizeButton.disabled=false;
+    finalizeButton.textContent=originalLabel;
+    alert("Não foi possível confirmar a análise no Firebase. As alterações não foram confirmadas. Confira a conexão e tente novamente.");
+    return;
+  }
+  finalizeButton.disabled=false;
+  finalizeButton.textContent=originalLabel;
+  renderParameters();
+  renderMaintenanceRequests();
+  closeAnalysisModal();
+  alert(`${processed} solicitação(ões) analisada(s). As demais continuam pendentes.`);
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!analysisModal.hidden)closeAnalysisModal();});
+
+document.addEventListener("change",event=>{if(event.target.matches(".param-sort"))renderParameters();});
+
+function renderParameters() {
+  const typeSelect = document.getElementById("vehicle-type");
+  const currentType = typeSelect.value;
+  typeSelect.innerHTML = '<option value="">Selecione um tipo</option>' + parameterData.types.map(t => `<option value="${safe(t.name)}">${safe(t.name)}</option>`).join("");
+  if (parameterData.types.some(t => t.name === currentType)) typeSelect.value = currentType;
+
+  const configs = [
+    {key:"vehicles", body:"vehicle-rows", count:"vehicle-count", cols:r=>`<td><strong>${safe(r.prefix)}</strong></td><td><span class="type-chip">${safe(r.type)}</span></td><td>${safe(r.description || "—")}</td>`},
+    {key:"types", body:"type-rows", count:"type-count", cols:r=>`<td><strong>${safe(r.name)}</strong></td><td>${safe(r.description || "—")}</td>`},
+    {key:"reasons", body:"reason-rows", count:"reason-count", cols:r=>`<td><strong>${safe(r.name)}</strong></td><td><span class="type-chip">${safe(r.type || "Solicitação")}</span></td><td>${safe(r.description || "—")}</td>`}
+  ];
+  configs.forEach(({key,body,count,cols}) => {
+    const query = document.querySelector(`[data-search="${key}"]`).value.trim().toLowerCase();
+    const sortOrder = document.querySelector(`[data-sort="${key}"]`)?.value || "asc";
+    const sortField = key === "vehicles" ? "prefix" : "name";
+    const records = parameterData[key]
+      .filter(r => Object.values(r).join(" ").toLowerCase().includes(query))
+      .slice()
+      .sort((a,b) => {
+        const result = String(a[sortField] || "").localeCompare(String(b[sortField] || ""), "pt-BR", {numeric:true,sensitivity:"base"});
+        return sortOrder === "desc" ? -result : result;
+      });
+    document.getElementById(count).textContent = `${parameterData[key].length} registro(s)`;
+    const target = document.getElementById(body);
+    target.innerHTML = records.length ? records.map(r => `<tr>${cols(r)}<td><div class="table-actions"><button class="table-action" data-edit="${key}" data-id="${safe(r.id)}">Editar</button><button class="table-action delete" data-delete="${key}" data-id="${safe(r.id)}">Excluir</button></div></td></tr>`).join("") : `<tr><td class="param-empty" colspan="${key === "vehicles" || key === "reasons" ? 4 : 3}">Nenhum ${labels[key]} cadastrado.</td></tr>`;
+  });
+  renderFleet();
+}
+
+function resetForm(form) {
+  form.reset();
+  form.elements.editId.value = "";
+  const submit = form.querySelector('[type="submit"]');
+  submit.textContent = "Salvar " + labels[form.id.replace("-form","").replace("vehicle","vehicles").replace("type","types").replace("reason","reasons")];
+}
+const formMap = { "vehicle-form":"vehicles", "type-form":"types", "reason-form":"reasons" };
+Object.entries(formMap).forEach(([formId,key]) => {
+  const form = document.getElementById(formId);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const editId = data.editId;
+    delete data.editId;
+    const duplicateField = key === "vehicles" ? "prefix" : "name";
+    const duplicate = parameterData[key].some(r => r[duplicateField].toLowerCase() === data[duplicateField].trim().toLowerCase() && r.id !== editId);
+    if (duplicate) { alert("Já existe um cadastro com essa identificação."); return; }
+    if (key === "vehicles" && !parameterData.types.some(t => t.name === data.type)) { alert("Cadastre ou selecione um tipo de veículo válido."); return; }
+    if (editId) {
+      const index = parameterData[key].findIndex(r => r.id === editId);
+      if (index >= 0) parameterData[key][index] = {...parameterData[key][index], ...data};
+    } else {
+      parameterData[key].push({id:id(), ...data, ...(key === "vehicles" ? {status:"available"} : {})});
+    }
+    const submitButton=form.querySelector('[type="submit"]');
+    submitButton.disabled=true;
+    try {
+      await saveData(key);
+    } catch (error) {
+      submitButton.disabled=false;
+      return;
+    }
+    submitButton.disabled=false;
+    resetForm(form);
+    renderParameters();
+  });
+  form.addEventListener("reset", () => setTimeout(() => { form.elements.editId.value = ""; form.querySelector('[type="submit"]').textContent = "Salvar " + (key === "vehicles" ? "veículo" : key === "types" ? "tipo" : "motivo"); }, 0));
+});
+
+document.addEventListener("click", async (event) => {
+  const editButton = event.target.closest("[data-edit]");
+  const deleteButton = event.target.closest("[data-delete]");
+  if (editButton) {
+    const key = editButton.dataset.edit, record = parameterData[key].find(r => r.id === editButton.dataset.id);
+    if (!record) return;
+    const formId = key === "vehicles" ? "vehicle-form" : key === "types" ? "type-form" : "reason-form";
+    const form = document.getElementById(formId);
+    Object.entries(record).forEach(([field,value]) => { if (form.elements[field]) form.elements[field].value = value; });
+    form.elements.editId.value = record.id;
+    form.querySelector('[type="submit"]').textContent = "Atualizar " + (key === "vehicles" ? "veículo" : key === "types" ? "tipo" : "motivo");
+    form.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  if (deleteButton) {
+    const key = deleteButton.dataset.delete, record = parameterData[key].find(r => r.id === deleteButton.dataset.id);
+    if (!record || !confirm(`Excluir este ${labels[key]}?`)) return;
+    if (key === "types" && parameterData.vehicles.some(v => v.type === record.name)) {
+      alert("Este tipo está vinculado a um veículo. Altere o tipo do veículo antes de excluir.");
+      return;
+    }
+    parameterData[key] = parameterData[key].filter(r => r.id !== record.id);
+    try {
+      await saveData(key);
+    } catch (error) {
+      return;
+    }
+    renderParameters();
+  }
+});
+document.querySelectorAll("[data-search]").forEach(input => input.addEventListener("input", renderParameters));
+renderParameters();
+renderMaintenanceRequests();
+setInterval(async ()=>{
+  try{
+    const changed=await updateScheduledMaintenance();
+    if(changed)renderMaintenanceRequests();
+  }catch(error){
+    console.error("Erro ao atualizar manutenções agendadas:",error);
+  }
+  updateMaintenanceTimerDisplays();
+},1000);
+document.addEventListener("visibilitychange",async ()=>{
+  if(!document.hidden){
+    try{
+      const changed=await updateScheduledMaintenance();
+      if(changed)renderMaintenanceRequests();
+    }catch(error){
+      console.error("Erro ao atualizar manutenções agendadas:",error);
+    }
+  }
+});
+
+// Alternância de tema claro/noturno, com preferência salva neste navegador.
+const themeToggle=document.getElementById("theme-toggle");
+function applyTheme(isDark){
+  document.body.classList.toggle("dark-mode",isDark);
+  themeToggle.setAttribute("aria-pressed",String(isDark));
+  themeToggle.querySelector(".theme-icon").textContent=isDark?"☀":"☾";
+  themeToggle.title=isDark?"Ativar modo claro":"Ativar modo escuro";
+  themeToggle.setAttribute("aria-label",themeToggle.title);
+}
+let savedTheme="light";
+try{savedTheme=localStorage.getItem("jbs_panel_theme")||"light";}catch(error){}
+applyTheme(savedTheme==="dark");
+themeToggle.addEventListener("click",()=>{
+  const isDark=!document.body.classList.contains("dark-mode");
+  applyTheme(isDark);
+  try{localStorage.setItem("jbs_panel_theme",isDark?"dark":"light");}catch(error){}
+});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection, getDocs, writeBatch, onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDD2cctua3nbrXVSRpK42EdxOWd9r_PsL4",
+  authDomain: "painel-operacoes-manutencao.firebaseapp.com",
+  projectId: "painel-operacoes-manutencao",
+  storageBucket: "painel-operacoes-manutencao.firebasestorage.app",
+  messagingSenderId: "540216101709",
+  appId: "1:540216101709:web:80710fa821cfea48ae4504"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// API compartilhada com o módulo de controle de acesso.
+window.firebasePermissionApi = {
+  async load() {
+    const permissionRef = doc(db, "permissoes", "perfis");
+    const permissionSnap = await getDoc(permissionRef);
+    return permissionSnap.exists() ? permissionSnap.data() : null;
+  },
+  async save(profiles) {
+    const permissionRef = doc(db, "permissoes", "perfis");
+    await setDoc(permissionRef, {
+      profiles,
+      updatedAt: new Date().toISOString()
+    }, { merge: true });
+  }
+};
+window.stopOperationalRealtime = () => {
+  document.dispatchEvent(new CustomEvent("firebase-session-ended"));
+};
+window.firebaseOperationalApi = {
+  async loadCollection(collectionName) {
+    const snapshot = await getDocs(collection(db, collectionName));
+    return snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+  },
+  async saveCollection(collectionName, records) {
+    const target = collection(db, collectionName);
+    const existing = await getDocs(target);
+    const incomingIds = new Set(records.map(record => String(record.id)));
+    const batch = writeBatch(db);
+    existing.docs.forEach(item => {
+      if (!incomingIds.has(item.id)) batch.delete(item.ref);
+    });
+    records.forEach(record => {
+      const recordId = String(record.id || "");
+      if (!recordId) throw new Error("Registro sem identificador.");
+      const { id: ignoredId, ...data } = record;
+      batch.set(doc(db, collectionName, recordId), data);
+    });
+    if (records.length || existing.size) await batch.commit();
+  },
+  async addHistoryEvents(events) {
+    if (!events?.length) return;
+    const batch = writeBatch(db);
+    events.forEach(event => {
+      const eventId = String(event.id || "");
+      if (!eventId) throw new Error("Evento de histórico sem identificador.");
+      const { id: ignoredId, ...data } = event;
+      batch.set(doc(db, "historico", eventId), data);
+    });
+    await batch.commit();
+  },
+  subscribeCollection(collectionName, onChange, onError) {
+    return onSnapshot(collection(db, collectionName), snapshot => {
+      onChange(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+    }, onError);
+  }
+};
+
+const loginForm = document.getElementById("login-form");
+const loginError = document.getElementById("login-error");
+const loginButton = document.getElementById("login-submit");
+const loginScreen = document.getElementById("login-screen");
+const logoutButton = document.getElementById("logout-button");
+const userLabel = document.getElementById("auth-user-label");
+
+function showLoginError(message) {
+  loginError.textContent = message;
+  loginError.classList.add("show");
+}
+
+function profileErrorMessage(error) {
+  if (error?.code === "permission-denied" || error?.code === "firestore/permission-denied") {
+    return "Não foi possível consultar seu perfil. Verifique se seu documento existe na coleção usuarios e se o ID é igual ao UID do Authentication.";
+  }
+  return "Não foi possível validar seu perfil. Confira sua conexão e tente novamente.";
+}
+
+async function validateProfile(user) {
+  const profileRef = doc(db, "usuarios", user.uid);
+  const profileSnap = await getDoc(profileRef);
+  if (!profileSnap.exists()) {
+    throw new Error("Seu usuário autenticou, mas não possui perfil cadastrado no sistema. Solicite ao administrador que confira a coleção usuarios.");
+  }
+  const profile = profileSnap.data();
+  if (profile.ativo !== true) {
+    throw new Error("Seu acesso está inativo. Solicite ao administrador a liberação do usuário.");
+  }
+  const allowedProfiles = ["Operações", "Manutenção", "Visualização", "Admin"];
+  if (!allowedProfiles.includes(profile.perfil)) {
+    throw new Error("O perfil deste usuário não é válido. Solicite ao administrador que revise o cadastro.");
+  }
+  return profile;
+}
+
+function enterPanel(user, profile) {
+  document.body.classList.remove("auth-locked");
+  loginScreen.style.display = "none";
+  const displayName = profile.nome || profile.nomeCompleto || profile.name || profile.displayName || profile.usuario || user.displayName || "Colaborador";
+  userLabel.textContent = displayName;
+  window.currentFirebaseUser = user;
+  window.currentUserProfile = profile;
+  window.currentUserRole = profile.perfil;
+  document.dispatchEvent(new CustomEvent("firebase-profile-ready", {
+    detail: { uid: user.uid, email: user.email, profile }
+  }));
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  loginError.classList.remove("show");
+  loginButton.disabled = true;
+  loginButton.textContent = "Validando acesso...";
+  try {
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    await signInWithEmailAndPassword(auth, email, password);
+    // onAuthStateChanged valida o perfil e libera o painel.
+  } catch (error) {
+    const messages = {
+      "auth/invalid-credential": "E-mail ou senha incorretos.",
+      "auth/user-disabled": "Este usuário foi desativado no Firebase Authentication.",
+      "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco e tente novamente.",
+      "auth/network-request-failed": "Falha de conexão. Verifique sua internet."
+    };
+    showLoginError(messages[error.code] || "Não foi possível entrar. Confira o e-mail e a senha.");
+    loginButton.disabled = false;
+    loginButton.textContent = "Entrar";
+  }
+});
+
+logoutButton.addEventListener("click", async () => {
+  await signOut(auth);
+});
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    if(window.stopOperationalRealtime)window.stopOperationalRealtime();
+    document.body.classList.add("auth-locked");
+    loginScreen.style.display = "flex";
+    userLabel.textContent = "";
+    window.currentFirebaseUser = null;
+    window.currentUserProfile = null;
+    window.currentUserRole = null;
+    loginButton.disabled = false;
+    loginButton.textContent = "Entrar";
+    return;
+  }
+  try {
+    const profile = await validateProfile(user);
+    enterPanel(user, profile);
+  } catch (error) {
+    await signOut(auth);
+    document.body.classList.add("auth-locked");
+    loginScreen.style.display = "flex";
+    showLoginError(error.message || profileErrorMessage(error));
+    loginButton.disabled = false;
+    loginButton.textContent = "Entrar";
+  }
+});
+</script>
+
+<script>
+(function(){
+  const defaultPermissions = {
+    "Operações": {
+      operations:{view:true,edit:true},
+      maintenance:{view:true,edit:false},
+      dashboard:{view:true,edit:false},
+      parameters:{view:true,edit:false},
+      history:{view:true,edit:false}
+    },
+    "Manutenção": {
+      operations:{view:true,edit:false},
+      maintenance:{view:true,edit:true},
+      dashboard:{view:true,edit:false},
+      parameters:{view:true,edit:false},
+      history:{view:true,edit:false}
+    },
+    "Visualização": {
+      operations:{view:true,edit:false},
+      maintenance:{view:true,edit:false},
+      dashboard:{view:true,edit:false},
+      parameters:{view:true,edit:false},
+      history:{view:true,edit:false}
+    },
+    "Admin": {
+      operations:{view:true,edit:true},
+      maintenance:{view:true,edit:true},
+      dashboard:{view:true,edit:true},
+      parameters:{view:true,edit:true},
+      history:{view:true,edit:false}
+    }
+  };
+  const areaLabels = {
+    operations:"Operações",
+    maintenance:"Manutenção",
+    dashboard:"Dashboard",
+    parameters:"Parâmetros",
+    history:"Histórico"
+  };
+  let permissions = cloneDefaults();
+  let currentRole = null;
+  let observer = null;
+  let firestorePermissionsLoaded = false;
+
+  function cloneDefaults(){ return JSON.parse(JSON.stringify(defaultPermissions)); }
+  function normalizePermissions(saved){
+    const merged=cloneDefaults();
+    Object.keys(merged).forEach(role=>{
+      Object.keys(merged[role]).forEach(area=>{
+        const item=saved?.[role]?.[area];
+        if(item){
+          merged[role][area].view=!!item.view;
+          merged[role][area].edit=!!item.edit;
+          if(merged[role][area].edit)merged[role][area].view=true;
+        }
+      });
+    });
+    // O Admin sempre mantém acesso total.
+    merged.Admin=cloneDefaults().Admin;
+    return merged;
+  }
+  async function loadPermissionsFromFirestore(){
+    const feedback=document.getElementById("access-feedback");
+    try{
+      const saved=await window.firebasePermissionApi?.load();
+      if(saved?.profiles){
+        permissions=normalizePermissions(saved.profiles);
+      }else{
+        permissions=cloneDefaults();
+        // Somente Admin pode criar o documento inicial.
+        if(currentRole==="Admin"){
+          await window.firebasePermissionApi.save(permissions);
+        }
+      }
+      firestorePermissionsLoaded=true;
+      renderAccessEditor();
+      applyPermissions();
+      if(feedback)feedback.textContent="Permissões carregadas do banco de dados.";
+    }catch(error){
+      firestorePermissionsLoaded=false;
+      permissions=cloneDefaults();
+      renderAccessEditor();
+      applyPermissions();
+      if(feedback)feedback.textContent="Não foi possível carregar as permissões do Firestore. Verifique as regras publicadas e tente entrar novamente.";
+      console.error("Erro ao carregar permissões:",error);
+    }
+  }
+  async function savePermissions(){
+    if(!firestorePermissionsLoaded || !window.firebasePermissionApi){
+      throw new Error("As permissões ainda não foram carregadas do banco de dados.");
+    }
+    await window.firebasePermissionApi.save(permissions);
+  }
+  function canView(area){
+    return !!permissions?.[currentRole]?.[area]?.view;
+  }
+  function canEdit(area){
+    return !!permissions?.[currentRole]?.[area]?.edit && canView(area);
+  }
+  function showNotice(screenId,message){
+    const screen=document.getElementById(screenId);
+    if(!screen)return;
+    let notice=screen.querySelector(":scope > .permission-notice");
+    if(!notice){
+      notice=document.createElement("div");
+      notice.className="permission-notice";
+      screen.insertBefore(notice,screen.firstChild);
+    }
+    // Evita recriar o nó de texto em toda execução do MutationObserver.
+    // Alterar textContent repetidamente gerava uma sequência infinita de mutações
+    // para perfis que possuem áreas somente para visualização.
+    if(notice.textContent!==message)notice.textContent=message;
+    if(!notice.classList.contains("show"))notice.classList.add("show");
+  }
+  function setDisabled(el,disabled){
+    if(!el)return;
+    if(disabled){
+      if(el.dataset.permissionOriginalDisabled===undefined)el.dataset.permissionOriginalDisabled=el.disabled?"1":"0";
+      el.disabled=true;
+      el.classList.add("permission-readonly");
+      el.setAttribute("aria-disabled","true");
+    }else if(el.dataset.permissionOriginalDisabled!==undefined){
+      el.disabled=el.dataset.permissionOriginalDisabled==="1";
+      delete el.dataset.permissionOriginalDisabled;
+      el.classList.remove("permission-readonly");
+      el.removeAttribute("aria-disabled");
+    }else{
+      el.classList.remove("permission-readonly");
+      el.removeAttribute("aria-disabled");
+    }
+  }
+  function renderAccessEditor(){
+    const select=document.getElementById("access-profile-select");
+    const tbody=document.getElementById("access-permission-rows");
+    if(!select||!tbody)return;
+    const role=select.value;
+    const locked=role==="Admin";
+    tbody.innerHTML=Object.entries(areaLabels).map(([key,label])=>{
+      const setting=permissions[role][key];
+      return `<tr>
+        <td><strong>${label}</strong></td>
+        <td><input class="access-check" type="checkbox" data-access-area="${key}" data-access-mode="view" aria-label="Visualizar ${label}" ${setting.view?"checked":""} ${locked?"disabled":""}></td>
+        <td><input class="access-check" type="checkbox" data-access-area="${key}" data-access-mode="edit" aria-label="Editar ${label}" ${setting.edit?"checked":""} ${locked?"disabled":""}></td>
+      </tr>`;
+    }).join("");
+    document.getElementById("access-admin-note").textContent=locked
+      ?"O perfil Admin permanece com acesso total e não pode ser restringido por esta tela."
+      :"As alterações serão aplicadas aos próximos acessos e também à sessão atual caso você esteja configurando seu próprio perfil.";
+    document.getElementById("save-access-permissions").disabled=locked;
+    document.getElementById("reset-access-permissions").disabled=locked;
+  }
+  function updateAccessSetting(event){
+    const input=event.target.closest(".access-check");
+    if(!input)return;
+    const role=document.getElementById("access-profile-select").value;
+    if(role==="Admin")return;
+    const area=input.dataset.accessArea;
+    const mode=input.dataset.accessMode;
+    const setting=permissions[role][area];
+    setting[mode]=input.checked;
+    if(mode==="view"&&!input.checked)setting.edit=false;
+    if(mode==="edit"&&input.checked)setting.view=true;
+    renderAccessEditor();
+  }
+  function applyPermissions(){
+    if(!currentRole)return;
+    const areas=["operations","maintenance","dashboard","parameters","history"];
+    areas.forEach(area=>{
+      const visible=canView(area);
+      const menu=document.querySelector(`.menu-btn[data-screen="${area}"]`);
+      const screen=document.getElementById(area);
+      if(menu)menu.hidden=!visible;
+      if(screen)screen.hidden=!visible;
+    });
+    const operationEdit=canEdit("operations");
+    const maintenanceEdit=canEdit("maintenance");
+    const parameterEdit=canEdit("parameters");
+    document.querySelectorAll("#open-analysis-modal,#finalize-analysis,[data-decision]").forEach(el=>setDisabled(el,!operationEdit));
+    document.querySelectorAll("#open-request-modal,#submit-request,[data-request-action]").forEach(el=>setDisabled(el,!maintenanceEdit));
+    const newRequestForm=document.getElementById("new-request-form");
+    if(newRequestForm)newRequestForm.querySelectorAll("input,select,textarea,button").forEach(el=>setDisabled(el,!maintenanceEdit));
+    ["vehicle-form","type-form","reason-form"].forEach(id=>{
+      const form=document.getElementById(id);
+      if(form)form.querySelectorAll("input,select,textarea,button").forEach(el=>setDisabled(el,!parameterEdit));
+    });
+    document.querySelectorAll("#parameters [data-edit],#parameters [data-delete]").forEach(el=>setDisabled(el,!parameterEdit));
+    const accessTab=document.getElementById("access-param-tab");
+    if(accessTab)accessTab.hidden=currentRole!=="Admin";
+    const accessPanel=document.getElementById("param-access");
+    if(accessPanel&&currentRole!=="Admin"&&accessPanel.classList.contains("active")){
+      accessPanel.classList.remove("active");
+      document.getElementById("param-vehicles")?.classList.add("active");
+      document.querySelectorAll(".param-tab").forEach(tab=>tab.classList.toggle("active",tab.dataset.param==="vehicles"));
+    }
+    const notices=[
+      ["operations",operationEdit?"":(canView("operations")?"Seu perfil permite visualizar Operações, mas não realizar alterações.":"Seu perfil não possui acesso à área Operações.")],
+      ["maintenance",maintenanceEdit?"":(canView("maintenance")?"Seu perfil permite visualizar Manutenção, mas não realizar alterações.":"Seu perfil não possui acesso à área Manutenção.")],
+      ["parameters",parameterEdit?"":(canView("parameters")?"Os cadastros e parâmetros estão disponíveis somente para visualização.":"Seu perfil não possui acesso à área Parâmetros.")]
+    ];
+    notices.forEach(([id,msg])=>{
+      const screen=document.getElementById(id);
+      const existing=screen?.querySelector(":scope > .permission-notice");
+      if(msg&&canView(id))showNotice(id,msg);
+      else if(existing)existing.remove();
+    });
+    document.querySelectorAll("#operations [data-decision]").forEach(el=>setDisabled(el,!operationEdit));
+    document.querySelectorAll("#maintenance [data-request-action]").forEach(el=>setDisabled(el,!maintenanceEdit));
+    document.querySelectorAll("#parameters [data-edit],#parameters [data-delete]").forEach(el=>setDisabled(el,!parameterEdit));
+    if(!canView("parameters")&&document.querySelector('.menu-btn.active[data-screen="parameters"]')){
+      document.querySelector('.menu-btn[data-screen="operations"]:not([hidden])')?.click();
+    }
+  }
+  async function persistAccessChanges(){
+    const role=document.getElementById("access-profile-select").value;
+    if(role==="Admin")return;
+    const feedback=document.getElementById("access-feedback");
+    const saveButton=document.getElementById("save-access-permissions");
+    if(saveButton)saveButton.disabled=true;
+    if(feedback)feedback.textContent="Salvando permissões no banco de dados...";
+    try{
+      await savePermissions();
+      if(feedback)feedback.textContent="Permissões salvas no Firestore. Todos os usuários receberão esta configuração.";
+      if(role===currentRole)applyPermissions();
+    }catch(error){
+      if(feedback)feedback.textContent="Erro ao salvar. Confira se você está conectado como Admin e se as regras do Firestore foram publicadas.";
+      console.error("Erro ao salvar permissões:",error);
+    }finally{
+      if(saveButton)saveButton.disabled=false;
+    }
+  }
+  document.getElementById("access-profile-select")?.addEventListener("change",renderAccessEditor);
+  document.getElementById("access-permission-rows")?.addEventListener("change",updateAccessSetting);
+  document.getElementById("save-access-permissions")?.addEventListener("click",persistAccessChanges);
+  document.getElementById("reset-access-permissions")?.addEventListener("click",()=>{
+    const role=document.getElementById("access-profile-select").value;
+    if(role==="Admin")return;
+    permissions[role]=cloneDefaults()[role];
+    renderAccessEditor();
+    persistAccessChanges();
+  });
+  document.addEventListener("click",function(event){
+    const target=event.target.closest("button,[role='button']");
+    if(!target)return;
+    const operationAction=target.matches("#open-analysis-modal,#finalize-analysis,[data-decision]");
+    const maintenanceAction=target.matches("#open-request-modal,#submit-request,[data-request-action]");
+    const parameterAction=target.closest("#parameters")&&target.matches("[data-edit],[data-delete],button[type='submit']");
+    if((operationAction&&!canEdit("operations"))||
+       (maintenanceAction&&!canEdit("maintenance"))||
+       (parameterAction&&!canEdit("parameters"))){
+      event.preventDefault();event.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener("submit",function(event){
+    const form=event.target;
+    if((form.matches("#new-request-form,#cancel-request-form")&&!canEdit("maintenance"))||
+       (form.matches("#vehicle-form,#type-form,#reason-form")&&!canEdit("parameters"))){
+      event.preventDefault();event.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener("firebase-profile-ready",async function(event){
+    currentRole=event.detail?.profile?.perfil||null;
+    renderAccessEditor();
+    applyPermissions();
+    await loadPermissionsFromFirestore();
+    if(observer)observer.disconnect();
+    let applyingPermissions=false;
+    observer=new MutationObserver(()=>{
+      if(applyingPermissions)return;
+      applyingPermissions=true;
+      try{applyPermissions();}
+      finally{applyingPermissions=false;}
+    });
+    ["operations","maintenance","parameters"].forEach(id=>{
+      const node=document.getElementById(id);
+      if(node)observer.observe(node,{childList:true,subtree:true});
+    });
+  });
+  document.addEventListener("click",function(event){
+    if(event.target.closest(".menu-btn"))setTimeout(applyPermissions,0);
+  });
+})();
+</script>
+
+</body>
+</html>
